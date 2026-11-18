@@ -24,7 +24,7 @@ leaves the trackpad completely dead since the wrong driver is loaded).
   dongle, and `M`/`W` select macOS/Windows. `layer_four` remains the mouse-click
   layer because `is_touching_processor` in `toucan.dtsi` hardcodes `&mo 4` while the trackpad is touched.
 - **Thumbs and symbol combos**: left thumbs are `'`/Cmd (`` ` ``/Cmd on L1), Enter/L1 and Tab/Shift;
-  right thumbs are Space/L1, Backspace and `;`/Cmd. `L1`+`M` is `'`. Symbol combos (25ms) work on every layer
+  right thumbs are Space/L1, Backspace and `;`/Cmd. `L1`+`M` is `'`. Symbol combos (21ms) work on every layer
   and ignore held Shift: `C`+`V` / `M`+`,` give `(`/`)`, `D`+`F` / `J`+`K` give `[`/`]`,
   `E`+`R` / `U`+`I` give `{`/`}`, `Z`+`X` gives `-`, `.`+`/` gives `=`,
   `A`+`S` gives `_`, and `L`+`\` gives `+`.

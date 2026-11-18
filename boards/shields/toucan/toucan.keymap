@@ -273,66 +273,66 @@
 
     combos {
         compatible = "zmk,combos";
-        // Letter combos need both keys within 25ms (ZMK's default is 50ms), so
+        // Letter combos need both keys within 21ms (ZMK's default is 50ms), so
         // quick rolls while typing, like O then P, stay as plain letters.
         combo_esc_op {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <9 10>;  // Combo o+p for ESCAPE
             bindings = <&kp ESC>;
         };
         combo_esc_qw {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <1 2>;  // Combo q+w for ESCAPE
             bindings = <&kp ESC>;
         };
         // Symbol combos work on every layer and ignore held Shift.
         combo_left_paren {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <27 28>;  // C+V
             bindings = <&lpar_fixed>;
         };
         combo_right_paren {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <31 32>;  // M+COMMA
             bindings = <&rpar_fixed>;
         };
         combo_left_bracket {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <15 16>;  // D+F
             bindings = <&lbkt_fixed>;
         };
         combo_right_bracket {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <19 20>;  // J+K
             bindings = <&rbkt_fixed>;
         };
         combo_left_brace {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <3 4>;  // E+R
             bindings = <&lbrc_fixed>;
         };
         combo_right_brace {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <7 8>;  // U+I
             bindings = <&rbrc_fixed>;
         };
         combo_minus {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <25 26>;  // Z+X
             bindings = <&minus_fixed>;
         };
         combo_equal {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <33 34>;  // .+/
             bindings = <&equal_fixed>;
         };
         combo_underscore {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <13 14>;  // A+S
             bindings = <&under_fixed>;
         };
         combo_plus {
-            timeout-ms = <25>;
+            timeout-ms = <21>;
             key-positions = <21 22>;  // L+backslash
             bindings = <&plus_fixed>;
         };
