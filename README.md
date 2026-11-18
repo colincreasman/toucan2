@@ -28,7 +28,8 @@ leaves the trackpad completely dead since the wrong driver is loaded).
   and ignore held Shift: `C`+`V` / `M`+`,` give `(`/`)`, `D`+`F` / `J`+`K` give `[`/`]`,
   `E`+`R` / `U`+`I` give `{`/`}`, `Z`+`X` gives `-`, `.`+`/` gives `=`,
   `A`+`S` gives `_`, and `L`+`\` gives `+`.
-  Double-tap A/Shift or `\`/Shift for Caps Word; single taps produce A or `\`.
+  Tap Enter/L1 and Backspace together once for Caps Word. Tab/Shift is hold-preferred, so Shift wins as
+  soon as another key goes down.
 - **Sysdiagnose guard**: `.` on the base layer is `&hyper_guard DOT` instead of `&kp DOT`. It behaves exactly
   like `&kp`, except the key is dropped while Ctrl, Shift, Alt and GUI are all held. Resting four fingers on the
   left homerow mods resolves them all as holds, and with `.` that is macOS's sysdiagnose chord
