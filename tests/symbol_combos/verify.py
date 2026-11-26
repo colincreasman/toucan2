@@ -36,6 +36,12 @@ behaviors = (
     "equal_fixed",
     "under_fixed",
     "plus_fixed",
+    "grave_fixed",
+    "tilde_fixed",
+    "dqt_fixed",
+    "sqt_fixed",
+    "colon_fixed",
+    "semi_fixed",
 )
 combos = {
     "combo_left_paren": ("27 28", "lpar_fixed", None),
@@ -44,10 +50,16 @@ combos = {
     "combo_right_bracket": ("19 20", "rbkt_fixed", None),
     "combo_left_brace": ("3 4", "lbrc_fixed", None),
     "combo_right_brace": ("7 8", "rbrc_fixed", None),
-    "combo_minus": ("25 26", "minus_fixed", None),
-    "combo_equal": ("33 34", "equal_fixed", None),
-    "combo_underscore": ("13 14", "under_fixed", None),
-    "combo_plus": ("21 22", "plus_fixed", None),
+    "combo_minus": ("26 27", "minus_fixed", None),
+    "combo_equal": ("32 33", "equal_fixed", None),
+    "combo_underscore": ("2 3", "under_fixed", None),
+    "combo_plus": ("8 9", "plus_fixed", None),
+    "combo_grave": ("13 14", "grave_fixed", None),
+    "combo_tilde": ("21 22", "tilde_fixed", None),
+    "combo_double_quote": ("25 26", "dqt_fixed", None),
+    "combo_single_quote": ("33 34", "sqt_fixed", None),
+    "combo_colon": ("14 15", "colon_fixed", None),
+    "combo_semicolon": ("20 21", "semi_fixed", None),
 }
 
 for keymap in (
