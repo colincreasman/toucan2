@@ -1,0 +1,4 @@
+&caps_word {
+    compatible = "zmk,behavior-caps-until-delimiter";
+    /delete-property/ continue-list;
+};

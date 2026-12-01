@@ -1,0 +1,5 @@
+description: Capitalize letters until Space, Enter or Tab
+
+compatible: "zmk,behavior-caps-until-delimiter"
+
+include: zero_param.yaml

@@ -29,6 +29,8 @@ for keymap in (
     repo / "boards/shields/toucan/toucan.keymap",
 ):
     source = keymap.read_text()
+    if "#include <toucan-caps-word.dtsi>" not in source:
+        sys.exit(f"Delimiter-only Caps Word is missing from {keymap}")
     if node(source, "shift_tab") != node(fixture, "shift_tab"):
         sys.exit(f"shift_tab in {keymap} differs from the native test")
     for binding in ("&hml LSHFT A", "&hmr RSHFT BSLH", "&shift_tab LSHFT TAB"):
@@ -45,4 +47,5 @@ for keymap in (
 zmk = os.environ.get("ZMK_SRC_DIR")
 if not zmk:
     sys.exit("Set ZMK_SRC_DIR to the ZMK app directory")
+os.environ.setdefault("ZMK_EXTRA_MODULES", str(repo))
 subprocess.run([str(Path(zmk) / "run-test.sh"), str(test_dir)], check=True)

@@ -1,6 +1,7 @@
 #include <dt-bindings/zmk/keys.h>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/kscan_mock.h>
+#include <toucan-caps-word.dtsi>
 
 &lt {
     flavor = "balanced";
@@ -43,11 +44,19 @@
             bindings = <
                 &hml LSHFT A      &hml RSHFT BSLH         &shift_tab LSHFT TAB
                 &kp B             &kp SPACE               &kp S
-                &lt 1 RET         &kp BSPC                &none
+                &lt 1 RET         &kp BSPC                &kp TAB
+                &kp MINUS        &kp UNDER               &kp FSLH
+                &kp BSLH         &kp SQT                 &kp DQT
+                &kp LEFT         &kp ESC                 &kp C_VOL_UP
+                &kp KP_ENTER     &kp DELETE              &kp N1
             >;
         };
         layer_one {
             bindings = <
+                &trans &trans &trans
+                &trans &trans &trans
+                &trans &trans &trans
+                &trans &trans &trans
                 &trans &trans &trans
                 &trans &trans &trans
                 &trans &trans &trans
@@ -57,7 +66,7 @@
 };
 
 &kscan {
-    rows = <3>;
+    rows = <7>;
     columns = <3>;
     events = <
         // Three rapid Tab taps stay three Tabs.
@@ -94,5 +103,47 @@
         // Held A still gives Shift.
         ZMK_MOCK_PRESS(0,0,250) ZMK_MOCK_PRESS(1,0,20)
         ZMK_MOCK_RELEASE(1,0,20) ZMK_MOCK_RELEASE(0,0,300)
+
+        // Punctuation, editing/navigation, consumer keys and digits keep Caps Word.
+        ZMK_MOCK_PRESS(2,0,5) ZMK_MOCK_PRESS(2,1,20)
+        ZMK_MOCK_RELEASE(2,0,5) ZMK_MOCK_RELEASE(2,1,30)
+        ZMK_MOCK_PRESS(3,0,20) ZMK_MOCK_RELEASE(3,0,20)
+        ZMK_MOCK_PRESS(3,1,20) ZMK_MOCK_RELEASE(3,1,20)
+        ZMK_MOCK_PRESS(3,2,20) ZMK_MOCK_RELEASE(3,2,20)
+        ZMK_MOCK_PRESS(4,0,20) ZMK_MOCK_RELEASE(4,0,20)
+        ZMK_MOCK_PRESS(4,1,20) ZMK_MOCK_RELEASE(4,1,20)
+        ZMK_MOCK_PRESS(4,2,20) ZMK_MOCK_RELEASE(4,2,20)
+        ZMK_MOCK_PRESS(5,0,20) ZMK_MOCK_RELEASE(5,0,20)
+        ZMK_MOCK_PRESS(5,1,20) ZMK_MOCK_RELEASE(5,1,20)
+        ZMK_MOCK_PRESS(5,2,20) ZMK_MOCK_RELEASE(5,2,20)
+        ZMK_MOCK_PRESS(6,1,20) ZMK_MOCK_RELEASE(6,1,20)
+        ZMK_MOCK_PRESS(6,2,20) ZMK_MOCK_RELEASE(6,2,20)
+        ZMK_MOCK_PRESS(1,0,20) ZMK_MOCK_RELEASE(1,0,20)
+
+        // Tab ends it; the following B is lowercase.
+        ZMK_MOCK_PRESS(2,2,20) ZMK_MOCK_RELEASE(2,2,20)
+        ZMK_MOCK_PRESS(1,0,20) ZMK_MOCK_RELEASE(1,0,300)
+
+        // Enter ends it too.
+        ZMK_MOCK_PRESS(2,0,5) ZMK_MOCK_PRESS(2,1,20)
+        ZMK_MOCK_RELEASE(2,0,5) ZMK_MOCK_RELEASE(2,1,30)
+        ZMK_MOCK_PRESS(1,0,20) ZMK_MOCK_RELEASE(1,0,20)
+        ZMK_MOCK_PRESS(2,0,20) ZMK_MOCK_RELEASE(2,0,30)
+        ZMK_MOCK_PRESS(1,0,20) ZMK_MOCK_RELEASE(1,0,300)
+
+        // Keypad Enter is also an Enter delimiter.
+        ZMK_MOCK_PRESS(2,0,5) ZMK_MOCK_PRESS(2,1,20)
+        ZMK_MOCK_RELEASE(2,0,5) ZMK_MOCK_RELEASE(2,1,30)
+        ZMK_MOCK_PRESS(1,0,20) ZMK_MOCK_RELEASE(1,0,20)
+        ZMK_MOCK_PRESS(6,0,20) ZMK_MOCK_RELEASE(6,0,20)
+        ZMK_MOCK_PRESS(1,0,20) ZMK_MOCK_RELEASE(1,0,300)
+
+        // The activation combo can still explicitly toggle it off.
+        ZMK_MOCK_PRESS(2,0,5) ZMK_MOCK_PRESS(2,1,20)
+        ZMK_MOCK_RELEASE(2,0,5) ZMK_MOCK_RELEASE(2,1,30)
+        ZMK_MOCK_PRESS(1,0,20) ZMK_MOCK_RELEASE(1,0,300)
+        ZMK_MOCK_PRESS(2,0,5) ZMK_MOCK_PRESS(2,1,20)
+        ZMK_MOCK_RELEASE(2,0,5) ZMK_MOCK_RELEASE(2,1,30)
+        ZMK_MOCK_PRESS(1,0,20) ZMK_MOCK_RELEASE(1,0,300)
     >;
 };

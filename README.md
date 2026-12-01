@@ -33,8 +33,9 @@ leaves the trackpad completely dead since the wrong driver is loaded).
   is down, for the pair's modifiers instead (for example `S`+`D` gives Ctrl+Alt). Ctrl/Alt home-row
   keys have no prior-idle or quick-tap lockout, so shortcuts work immediately after typing or repeating.
   Ordinary rolls still tap when the home-row key is released before the next key.
-  Tap Enter/L1 and Backspace together once for Caps Word. Tab/Shift is hold-preferred, so Shift wins as
-  soon as another key goes down.
+  Tap Enter/L1 and Backspace together once for Caps Word; it capitalizes letters through punctuation,
+  navigation and editing, ending only on Space, Enter (including keypad Enter), Tab, or an explicit
+  toggle off. Tab/Shift is hold-preferred, so Shift wins as soon as another key goes down.
 - **Sysdiagnose guard**: `.` on the base layer is `&hyper_guard DOT` instead of `&kp DOT`. It behaves exactly
   like `&kp`, except the key is dropped while Ctrl, Shift, Alt and GUI are all held. Resting four fingers on the
   left homerow mods resolves them all as holds, and with `.` that is macOS's sysdiagnose chord
