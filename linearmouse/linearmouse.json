@@ -1,5 +1,5 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.12.0",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.13.0",
   "schemes" : [
     {
       "buttons" : {
@@ -10,23 +10,6 @@
           "mode" : "legacy",
           "resetTimerOnMouseUp" : true,
           "timeout" : 50
-        },
-        "gesture" : {
-          "actions" : {
-            "down" : "appExpose",
-            "left" : "missionControl",
-            "right" : "missionControl",
-            "up" : "missionControl"
-          },
-          "enabled" : false,
-          "threshold" : 25,
-          "trigger" : {
-            "button" : 0,
-            "command" : false,
-            "control" : false,
-            "option" : false,
-            "shift" : false
-          }
         },
         "mappings" : [
 
@@ -42,10 +25,10 @@
         }
       },
       "pointer" : {
-        "acceleration" : "unset",
+        "acceleration" : 1.5543,
         "disableAcceleration" : false,
         "redirectsToScroll" : false,
-        "speed" : "unset"
+        "speed" : 0.0095
       },
       "scrolling" : {
         "acceleration" : 1,
