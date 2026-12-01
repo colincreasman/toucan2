@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Verify symbol combo definitions and run their native key-event test."""
+"""Verify symbol combo definitions and run their native key-event test.
+
+The native fixture uses a 42-key mock matrix, so physical combo positions are
+checked against the Toucan layout and translated before comparing nodes.
+"""
 
 import os
 from pathlib import Path
@@ -44,28 +48,25 @@ behaviors = (
     "semi_fixed",
 )
 combos = {
-    "combo_left_paren": ("3 4", "lpar_fixed", None),
-    "combo_right_paren": ("7 8", "rpar_fixed", None),
-    "combo_left_bracket": ("27 28", "lbkt_fixed", None),
-    "combo_right_bracket": ("31 32", "rbkt_fixed", None),
-    "combo_left_brace": ("15 16", "brace_left_hrm", None),
-    "combo_right_brace": ("19 20", "brace_right_hrm", None),
-    "combo_minus": ("26 27", "minus_fixed", None),
-    "combo_equal": ("32 33", "equal_fixed", None),
-    "combo_underscore": ("14 15", "underscore_hrm", None),
-    "combo_plus": ("20 21", "plus_hrm", None),
+    "combo_left_paren": ("4 5", "lpar_fixed", None),
+    "combo_right_paren": ("6 7", "rpar_fixed", None),
+    "combo_left_bracket": ("28 29", "lbkt_fixed", None),
+    "combo_right_bracket": ("30 31", "rbkt_fixed", None),
+    "combo_left_brace": ("16 17", "brace_left_hrm", None),
+    "combo_right_brace": ("18 19", "brace_right_hrm", None),
+    "combo_minus": ("27 28", "minus_fixed", None),
+    "combo_equal": ("33 34", "equal_fixed", None),
+    "combo_underscore": ("15 16", "underscore_hrm", None),
+    "combo_plus": ("21 22", "plus_hrm", None),
     "combo_grave": ("25 26", "grave_fixed", None),
     "combo_tilde": ("13 14", "tilde_hrm", None),
-    "combo_double_quote": ("21 22", "quote_hrm", None),
-    "combo_single_quote": ("33 34", "sqt_fixed", None),
-    "combo_colon": ("2 3", "colon_fixed", None),
-    "combo_semicolon": ("8 9", "semi_fixed", None),
+    "combo_double_quote": ("19 20", "quote_hrm", None),
+    "combo_single_quote": ("31 32", "sqt_fixed", None),
+    "combo_colon": ("3 4", "colon_fixed", None),
+    "combo_semicolon": ("7 8", "semi_fixed", None),
 }
 
-for keymap in (
-    repo / "config/toucan.keymap",
-    repo / "boards/shields/toucan/toucan.keymap",
-):
+for keymap in (repo / "config/toucan.keymap", repo / "boards/shields/toucan/toucan.keymap"):
     source = keymap.read_text()
     fixture_source = fixture
     for name in behaviors:
@@ -87,7 +88,12 @@ for keymap in (
             sys.exit(f"{name} in {keymap} must be on layers {layers}")
         if layers is None and "layers=" in actual:
             sys.exit(f"{name} in {keymap} must be available on every layer")
-        normalized_actual = actual.replace("L0", "0").replace("L1", "1").replace("L4", "4")
+        fixture_positions = re.search(r"key-positions=<([\d]+)>", expected).group(1)
+        normalized_actual = (
+            actual.replace("L0", "0")
+            .replace("L1", "1")
+            .replace(f"key-positions=<{positions.replace(' ', '')}>", f"key-positions=<{fixture_positions}>")
+        )
         if normalized_actual != expected:
             sys.exit(f"Combo {name} in {keymap} differs from native test")
 

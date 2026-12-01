@@ -10,12 +10,25 @@
 
 / {
     behaviors {
+        tilde_hrm: tilde_hrm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <160>;
+            bindings = <&kp>, <&tilde_fixed>;
+        };
         underscore_hrm: underscore_hrm {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
             tapping-term-ms = <160>;
             bindings = <&kp>, <&under_fixed>;
+        };
+        tilde_fixed: tilde_fixed {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp TILDE>, <&kp TILDE>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
         };
         under_fixed: under_fixed {
             compatible = "zmk,behavior-mod-morph";
@@ -44,17 +57,22 @@
     };
     combos {
         compatible = "zmk,combos";
+        combo_tilde {
+            timeout-ms = <21>;
+            key-positions = <3 10>;
+            bindings = <&tilde_hrm LS(LCTRL) 0>;
+        };
         combo_underscore {
             timeout-ms = <21>;
-            key-positions = <10 2>;
-            bindings = <&underscore_hrm LC(LALT) 0>;
+            key-positions = <2 0>;
+            bindings = <&underscore_hrm LA(LGUI) 0>;
         };
     };
     keymap {
         compatible = "zmk,keymap";
         default_layer {
             bindings = <
-                &hml LGUI F &kp C &hmd LALT D &kp A &none &none &none &none &none &none
+                &hml LGUI F &kp C &hmd LALT D &hml LSHFT A &none &none &none &none &none &none
                 &hmd LCTRL S &kp P &lt 1 RET &kp LEFT &kp RIGHT &kp UP &kp DOWN &none &none &none
                 &kp Z &kp X &none &none &none &none &none &kp COMMA &kp DOT &kp FSLH
             >;
@@ -94,9 +112,9 @@
         ZMK_MOCK_PRESS(0,0,15) ZMK_MOCK_PRESS(0,1,20)
         ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_RELEASE(0,0,300)
 
-        // A quick symbol tap must remain underscore.
-        ZMK_MOCK_PRESS(1,0,5) ZMK_MOCK_PRESS(0,2,30)
-        ZMK_MOCK_RELEASE(1,0,5) ZMK_MOCK_RELEASE(0,2,300)
+        // A quick symbol tap produces tilde.
+        ZMK_MOCK_PRESS(0,3,5) ZMK_MOCK_PRESS(1,0,30)
+        ZMK_MOCK_RELEASE(0,3,5) ZMK_MOCK_RELEASE(1,0,300)
 
         // Fast Ctrl+Alt+P, even immediately after typing.
         ZMK_MOCK_PRESS(0,3,10) ZMK_MOCK_RELEASE(0,3,10)

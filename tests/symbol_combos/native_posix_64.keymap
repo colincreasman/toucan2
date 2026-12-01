@@ -106,53 +106,53 @@
         compatible = "zmk,combos";
         combo_left_paren {
             timeout-ms = <21>;
-            key-positions = <3 4>;
+            key-positions = <4 5>;
             bindings = <&lpar_fixed>;
         };
         combo_right_paren {
             timeout-ms = <21>;
-            key-positions = <7 8>;
+            key-positions = <6 7>;
             bindings = <&rpar_fixed>;
         };
         combo_left_bracket {
             timeout-ms = <21>;
-            key-positions = <27 28>;
+            key-positions = <28 29>;
             bindings = <&lbkt_fixed>;
         };
         combo_right_bracket {
             timeout-ms = <21>;
-            key-positions = <31 32>;
+            key-positions = <30 31>;
             bindings = <&rbkt_fixed>;
         };
         combo_left_brace {
             timeout-ms = <21>;
-            key-positions = <15 16>;
-            bindings = <&brace_left_hrm LA(LGUI) 0>;
+            key-positions = <16 17>;
+            bindings = <&brace_left_hrm LGUI 0>;
         };
         combo_right_brace {
             timeout-ms = <21>;
-            key-positions = <19 20>;
-            bindings = <&brace_right_hrm RG(RALT) 0>;
+            key-positions = <18 19>;
+            bindings = <&brace_right_hrm RGUI 0>;
         };
         combo_minus {
             timeout-ms = <21>;
-            key-positions = <26 27>;
+            key-positions = <27 28>;
             bindings = <&minus_fixed>;
         };
         combo_equal {
             timeout-ms = <21>;
-            key-positions = <32 33>;
+            key-positions = <33 34>;
             bindings = <&equal_fixed>;
         };
         combo_underscore {
             timeout-ms = <21>;
-            key-positions = <14 15>;
-            bindings = <&underscore_hrm LC(LALT) 0>;
+            key-positions = <15 16>;
+            bindings = <&underscore_hrm LA(LGUI) 0>;
         };
         combo_plus {
             timeout-ms = <21>;
-            key-positions = <20 21>;
-            bindings = <&plus_hrm RA(RCTRL) 0>;
+            key-positions = <21 22>;
+            bindings = <&plus_hrm RS(RCTRL) 0>;
         };
         combo_grave {
             timeout-ms = <21>;
@@ -166,22 +166,22 @@
         };
         combo_double_quote {
             timeout-ms = <21>;
-            key-positions = <21 22>;
-            bindings = <&quote_hrm RS(RCTRL) 0>;
+            key-positions = <19 20>;
+            bindings = <&quote_hrm RG(RALT) 0>;
         };
         combo_single_quote {
             timeout-ms = <21>;
-            key-positions = <33 34>;
+            key-positions = <31 32>;
             bindings = <&sqt_fixed>;
         };
         combo_colon {
             timeout-ms = <21>;
-            key-positions = <2 3>;
+            key-positions = <3 4>;
             bindings = <&colon_fixed>;
         };
         combo_semicolon {
             timeout-ms = <21>;
-            key-positions = <8 9>;
+            key-positions = <7 8>;
             bindings = <&semi_fixed>;
         };
     };
@@ -218,73 +218,73 @@
         ZMK_MOCK_RELEASE(1,5,10) ZMK_MOCK_RELEASE(5,5,10)
 
         // Every symbol combo gives the same symbol with Shift held.
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(3,6,10) ZMK_MOCK_PRESS(4,0,10)
-        ZMK_MOCK_RELEASE(4,0,10) ZMK_MOCK_RELEASE(3,6,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(4,0,10) ZMK_MOCK_PRESS(4,1,10)
+        ZMK_MOCK_RELEASE(4,1,10) ZMK_MOCK_RELEASE(4,0,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(4,2,10) ZMK_MOCK_PRESS(4,3,10)
+        ZMK_MOCK_RELEASE(4,3,10) ZMK_MOCK_RELEASE(4,2,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(2,2,10) ZMK_MOCK_PRESS(2,3,10)
+        ZMK_MOCK_RELEASE(2,3,10) ZMK_MOCK_RELEASE(2,2,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(2,4,10) ZMK_MOCK_PRESS(2,5,10)
+        ZMK_MOCK_RELEASE(2,5,10) ZMK_MOCK_RELEASE(2,4,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(0,4,10) ZMK_MOCK_PRESS(0,5,10)
+        ZMK_MOCK_RELEASE(0,5,10) ZMK_MOCK_RELEASE(0,4,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(0,6,10) ZMK_MOCK_PRESS(1,0,10)
+        ZMK_MOCK_RELEASE(1,0,10) ZMK_MOCK_RELEASE(0,6,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(1,6,10) ZMK_MOCK_PRESS(2,0,10)
+        ZMK_MOCK_RELEASE(2,0,10) ZMK_MOCK_RELEASE(1,6,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(2,5,10) ZMK_MOCK_PRESS(2,6,10)
+        ZMK_MOCK_RELEASE(2,6,10) ZMK_MOCK_RELEASE(2,5,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(3,4,10) ZMK_MOCK_PRESS(3,5,10)
+        ZMK_MOCK_RELEASE(3,5,10) ZMK_MOCK_RELEASE(3,4,10) ZMK_MOCK_RELEASE(5,6,300)
         ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(4,3,10) ZMK_MOCK_PRESS(4,4,10)
         ZMK_MOCK_RELEASE(4,4,10) ZMK_MOCK_RELEASE(4,3,10) ZMK_MOCK_RELEASE(5,6,300)
         ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(2,1,10) ZMK_MOCK_PRESS(2,2,10)
         ZMK_MOCK_RELEASE(2,2,10) ZMK_MOCK_RELEASE(2,1,10) ZMK_MOCK_RELEASE(5,6,300)
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(2,5,10) ZMK_MOCK_PRESS(2,6,10)
-        ZMK_MOCK_RELEASE(2,6,10) ZMK_MOCK_RELEASE(2,5,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(3,0,10) ZMK_MOCK_PRESS(3,1,10)
+        ZMK_MOCK_RELEASE(3,1,10) ZMK_MOCK_RELEASE(3,0,10) ZMK_MOCK_RELEASE(5,6,300)
         ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(0,3,10) ZMK_MOCK_PRESS(0,4,10)
         ZMK_MOCK_RELEASE(0,4,10) ZMK_MOCK_RELEASE(0,3,10) ZMK_MOCK_RELEASE(5,6,300)
         ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(1,0,10) ZMK_MOCK_PRESS(1,1,10)
         ZMK_MOCK_RELEASE(1,1,10) ZMK_MOCK_RELEASE(1,0,10) ZMK_MOCK_RELEASE(5,6,300)
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(1,6,10) ZMK_MOCK_PRESS(2,0,10)
-        ZMK_MOCK_RELEASE(2,0,10) ZMK_MOCK_RELEASE(1,6,10) ZMK_MOCK_RELEASE(5,6,300)
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(3,0,10) ZMK_MOCK_PRESS(3,1,10)
-        ZMK_MOCK_RELEASE(3,1,10) ZMK_MOCK_RELEASE(3,0,10) ZMK_MOCK_RELEASE(5,6,300)
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(3,4,10) ZMK_MOCK_PRESS(3,5,10)
-        ZMK_MOCK_RELEASE(3,5,10) ZMK_MOCK_RELEASE(3,4,10) ZMK_MOCK_RELEASE(5,6,300)
+        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(3,6,10) ZMK_MOCK_PRESS(4,0,10)
+        ZMK_MOCK_RELEASE(4,0,10) ZMK_MOCK_RELEASE(3,6,10) ZMK_MOCK_RELEASE(5,6,300)
         ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(4,5,10) ZMK_MOCK_PRESS(4,6,10)
         ZMK_MOCK_RELEASE(4,6,10) ZMK_MOCK_RELEASE(4,5,10) ZMK_MOCK_RELEASE(5,6,300)
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(2,0,10) ZMK_MOCK_PRESS(2,1,10)
-        ZMK_MOCK_RELEASE(2,1,10) ZMK_MOCK_RELEASE(2,0,10) ZMK_MOCK_RELEASE(5,6,300)
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(2,6,10) ZMK_MOCK_PRESS(3,0,10)
-        ZMK_MOCK_RELEASE(3,0,10) ZMK_MOCK_RELEASE(2,6,10) ZMK_MOCK_RELEASE(5,6,300)
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(0,2,10) ZMK_MOCK_PRESS(0,3,10)
-        ZMK_MOCK_RELEASE(0,3,10) ZMK_MOCK_RELEASE(0,2,10) ZMK_MOCK_RELEASE(5,6,300)
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(1,1,10) ZMK_MOCK_PRESS(1,2,10)
-        ZMK_MOCK_RELEASE(1,2,10) ZMK_MOCK_RELEASE(1,1,10) ZMK_MOCK_RELEASE(5,6,300)
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(3,5,10) ZMK_MOCK_PRESS(3,6,10)
-        ZMK_MOCK_RELEASE(3,6,10) ZMK_MOCK_RELEASE(3,5,10) ZMK_MOCK_RELEASE(5,6,300)
-        ZMK_MOCK_PRESS(5,6,40) ZMK_MOCK_PRESS(4,4,10) ZMK_MOCK_PRESS(4,5,10)
-        ZMK_MOCK_RELEASE(4,5,10) ZMK_MOCK_RELEASE(4,4,10) ZMK_MOCK_RELEASE(5,6,300)
 
         // ...and without Shift, from layer 1.
         ZMK_MOCK_PRESS(5,5,40)
-        ZMK_MOCK_PRESS(3,6,10) ZMK_MOCK_PRESS(4,0,10)
-        ZMK_MOCK_RELEASE(4,0,10) ZMK_MOCK_RELEASE(3,6,40)
+        ZMK_MOCK_PRESS(4,0,10) ZMK_MOCK_PRESS(4,1,10)
+        ZMK_MOCK_RELEASE(4,1,10) ZMK_MOCK_RELEASE(4,0,40)
+        ZMK_MOCK_PRESS(4,2,10) ZMK_MOCK_PRESS(4,3,10)
+        ZMK_MOCK_RELEASE(4,3,10) ZMK_MOCK_RELEASE(4,2,40)
+        ZMK_MOCK_PRESS(2,2,10) ZMK_MOCK_PRESS(2,3,10)
+        ZMK_MOCK_RELEASE(2,3,10) ZMK_MOCK_RELEASE(2,2,40)
+        ZMK_MOCK_PRESS(2,4,10) ZMK_MOCK_PRESS(2,5,10)
+        ZMK_MOCK_RELEASE(2,5,10) ZMK_MOCK_RELEASE(2,4,40)
+        ZMK_MOCK_PRESS(0,4,10) ZMK_MOCK_PRESS(0,5,10)
+        ZMK_MOCK_RELEASE(0,5,10) ZMK_MOCK_RELEASE(0,4,40)
+        ZMK_MOCK_PRESS(0,6,10) ZMK_MOCK_PRESS(1,0,10)
+        ZMK_MOCK_RELEASE(1,0,10) ZMK_MOCK_RELEASE(0,6,40)
+        ZMK_MOCK_PRESS(1,6,10) ZMK_MOCK_PRESS(2,0,10)
+        ZMK_MOCK_RELEASE(2,0,10) ZMK_MOCK_RELEASE(1,6,40)
+        ZMK_MOCK_PRESS(2,5,10) ZMK_MOCK_PRESS(2,6,10)
+        ZMK_MOCK_RELEASE(2,6,10) ZMK_MOCK_RELEASE(2,5,40)
+        ZMK_MOCK_PRESS(3,4,10) ZMK_MOCK_PRESS(3,5,10)
+        ZMK_MOCK_RELEASE(3,5,10) ZMK_MOCK_RELEASE(3,4,40)
         ZMK_MOCK_PRESS(4,3,10) ZMK_MOCK_PRESS(4,4,10)
         ZMK_MOCK_RELEASE(4,4,10) ZMK_MOCK_RELEASE(4,3,40)
         ZMK_MOCK_PRESS(2,1,10) ZMK_MOCK_PRESS(2,2,10)
         ZMK_MOCK_RELEASE(2,2,10) ZMK_MOCK_RELEASE(2,1,40)
-        ZMK_MOCK_PRESS(2,5,10) ZMK_MOCK_PRESS(2,6,10)
-        ZMK_MOCK_RELEASE(2,6,10) ZMK_MOCK_RELEASE(2,5,40)
+        ZMK_MOCK_PRESS(3,0,10) ZMK_MOCK_PRESS(3,1,10)
+        ZMK_MOCK_RELEASE(3,1,10) ZMK_MOCK_RELEASE(3,0,40)
         ZMK_MOCK_PRESS(0,3,10) ZMK_MOCK_PRESS(0,4,10)
         ZMK_MOCK_RELEASE(0,4,10) ZMK_MOCK_RELEASE(0,3,40)
         ZMK_MOCK_PRESS(1,0,10) ZMK_MOCK_PRESS(1,1,10)
         ZMK_MOCK_RELEASE(1,1,10) ZMK_MOCK_RELEASE(1,0,40)
-        ZMK_MOCK_PRESS(1,6,10) ZMK_MOCK_PRESS(2,0,10)
-        ZMK_MOCK_RELEASE(2,0,10) ZMK_MOCK_RELEASE(1,6,40)
-        ZMK_MOCK_PRESS(3,0,10) ZMK_MOCK_PRESS(3,1,10)
-        ZMK_MOCK_RELEASE(3,1,10) ZMK_MOCK_RELEASE(3,0,40)
-        ZMK_MOCK_PRESS(3,4,10) ZMK_MOCK_PRESS(3,5,10)
-        ZMK_MOCK_RELEASE(3,5,10) ZMK_MOCK_RELEASE(3,4,40)
+        ZMK_MOCK_PRESS(3,6,10) ZMK_MOCK_PRESS(4,0,10)
+        ZMK_MOCK_RELEASE(4,0,10) ZMK_MOCK_RELEASE(3,6,40)
         ZMK_MOCK_PRESS(4,5,10) ZMK_MOCK_PRESS(4,6,10)
         ZMK_MOCK_RELEASE(4,6,10) ZMK_MOCK_RELEASE(4,5,40)
-        ZMK_MOCK_PRESS(2,0,10) ZMK_MOCK_PRESS(2,1,10)
-        ZMK_MOCK_RELEASE(2,1,10) ZMK_MOCK_RELEASE(2,0,40)
-        ZMK_MOCK_PRESS(2,6,10) ZMK_MOCK_PRESS(3,0,10)
-        ZMK_MOCK_RELEASE(3,0,10) ZMK_MOCK_RELEASE(2,6,40)
-        ZMK_MOCK_PRESS(0,2,10) ZMK_MOCK_PRESS(0,3,10)
-        ZMK_MOCK_RELEASE(0,3,10) ZMK_MOCK_RELEASE(0,2,40)
-        ZMK_MOCK_PRESS(1,1,10) ZMK_MOCK_PRESS(1,2,10)
-        ZMK_MOCK_RELEASE(1,2,10) ZMK_MOCK_RELEASE(1,1,40)
-        ZMK_MOCK_PRESS(3,5,10) ZMK_MOCK_PRESS(3,6,10)
-        ZMK_MOCK_RELEASE(3,6,10) ZMK_MOCK_RELEASE(3,5,40)
-        ZMK_MOCK_PRESS(4,4,10) ZMK_MOCK_PRESS(4,5,10)
-        ZMK_MOCK_RELEASE(4,5,10) ZMK_MOCK_RELEASE(4,4,40)
         ZMK_MOCK_RELEASE(5,5,300)
 
         // 22ms rolls, as in typing "over", "we" and "tion", must stay letters.
