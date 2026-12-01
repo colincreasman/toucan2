@@ -9,10 +9,6 @@ target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_LONG_PRESS app PRIVATE
     src/behavior_long_press.c
 )
 
-target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_CAPS_UNTIL_DELIMITER app PRIVATE
-    src/behavior_caps_until_delimiter.c
-)
-
 target_sources_ifdef(CONFIG_ZMK_INPUT_PROCESSOR_ACCEL app PRIVATE
     src/input_processor_accel.c
 )
@@ -51,6 +47,9 @@ target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_OS_STATUS app PRIVATE
 
 # Raises key events, which only the central half can send to a host.
 if ((NOT CONFIG_ZMK_SPLIT) OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+  target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_CAPS_UNTIL_DELIMITER app PRIVATE
+      src/behavior_caps_until_delimiter.c
+  )
   if(CONFIG_ZMK_BEHAVIOR_OS_STATUS AND CONFIG_ZMK_KEYMAP_SETTINGS_STORAGE)
     target_sources(app PRIVATE src/toucan_maintenance_migration.c)
   endif()
