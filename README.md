@@ -17,7 +17,8 @@ leaves the trackpad completely dead since the wrong driver is loaded).
 - **Keymap**: [config/toucan.keymap](config/toucan.keymap), ported from my
   [ZMK-TOTEMIST](https://github.com/colincreasman/ZMK-TOTEMIST) config (homerow mods, thumb hold-taps, layer-tap,
   ESC combos). This 36-key Toucan2 omits the shield matrix's six outer-column switch positions, so those positions
-  remain `&none`. Holding both far outer thumbs activates dedicated maintenance layer 3 without conflicting with
+  remain inactive (`&none` on L0, transparent on L1). Holding both far outer thumbs activates
+  dedicated maintenance layer 3 without conflicting with
   the center Shift + L1 thumb chord: Bluetooth profiles stay in
   their previous left-hand positions, Bluetooth clear is on `K`, 2-second bootloader holds
   live on the real top pinkies (`Q` for the left half and `P` for the right) with a third on `T` for the USB
@@ -25,8 +26,8 @@ leaves the trackpad completely dead since the wrong driver is loaded).
   layer because `is_touching_processor` in `toucan.dtsi` hardcodes `&mo 4` while the trackpad is touched.
 ![Current keymap and combos](docs/keymap.png)
 
-- **Thumbs and symbol combos**: left thumbs are `'`/Cmd (`` ` ``/Cmd on L1), Enter/L1 and Tab/Shift;
-  right thumbs are Space/L1, Backspace and `;`/Cmd. `L1`+`M` is `'`. Symbol combos (21ms) work on every layer
+- **Thumbs and symbol combos**: left thumbs are `'`/Cmd, Enter/L1 and Tab/Shift;
+  right thumbs are Space/L1, Backspace and `;`/Cmd. Symbol combos (21ms) work on every layer
   and ignore held Shift: `V`+`B` / `N`+`M` give `[`/`]`, `F`+`G` / `H`+`J` give `{`/`}`,
   `R`+`T` / `Y`+`U` give `(`/`)`, `Z`+`X` / `A`+`S` give `` ` ``/`~`,
   `M`+`,` / `J`+`K` give `'`/`"`, `C`+`V` / `.`+`/` give `-`/`=`,
@@ -38,6 +39,8 @@ leaves the trackpad completely dead since the wrong driver is loaded).
   Tap Enter/L1 and Backspace together once for Caps Word; it capitalizes letters through punctuation,
   navigation and editing, ending only on Space, Enter (including keypad Enter), Tab, or an explicit
   toggle off. Tab/Shift is hold-preferred, so Shift wins as soon as another key goes down.
+  L1 changes only the left numpad and right arrow T; all other keys, including thumbs,
+  pass through to L0 while either Enter/L1 or Space/L1 is held.
 - **Sysdiagnose guard**: `.` on the base layer is `&hyper_guard DOT` instead of `&kp DOT`. It behaves exactly
   like `&kp`, except the key is dropped while Ctrl, Shift, Alt and GUI are all held. Resting four fingers on the
   left homerow mods resolves them all as holds, and with `.` that is macOS's sysdiagnose chord

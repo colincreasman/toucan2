@@ -39,7 +39,7 @@
         };
         layer_one {
             bindings = <
-                &ht LGUI GRAVE &trans &trans
+                &trans &trans &trans
                 &trans &trans &none
             >;
         };
@@ -67,7 +67,7 @@
         ZMK_MOCK_PRESS(0,2,200) ZMK_MOCK_PRESS(0,0,40)
         ZMK_MOCK_RELEASE(0,0,40) ZMK_MOCK_RELEASE(0,2,300)
 
-        // L1 grave, including a quick layer chord, and Shift+grave.
+        // L1 quote passthrough, including a quick layer chord and Shift+quote.
         ZMK_MOCK_PRESS(0,1,200) ZMK_MOCK_PRESS(0,0,40)
         ZMK_MOCK_RELEASE(0,0,40) ZMK_MOCK_RELEASE(0,1,300)
         ZMK_MOCK_PRESS(0,1,35) ZMK_MOCK_PRESS(0,0,40)
