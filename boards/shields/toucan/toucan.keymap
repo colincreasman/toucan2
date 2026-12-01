@@ -3,10 +3,11 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <toucan-typing.dtsi>
 
 // Home row mods macro
-#define HRML(k1,k2,k3,k4) &hml LSHFT k1 &hml LCTRL k2  &hml LALT k3  &hml LGUI k4
-#define HRMR(k1,k2,k3,k4) &hmr RGUI k1  &hmr RALT k2  &hmr RCTRL k3  &hmr RSHFT k4
+#define HRML(k1,k2,k3,k4) &hml LSHFT k1 &hmd LCTRL k2  &hmd LALT k3  &hml LGUI k4
+#define HRMR(k1,k2,k3,k4) &hmr RGUI k1  &hmd RALT k2  &hmd RCTRL k3  &hmr RSHFT k4
 
 // Key positions for positional hold-tap, kept for reference. Currently unused:
 // the homerow mods below deliberately do NOT use cross-hand gating (see the
@@ -227,8 +228,6 @@
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <160>;
-            quick-tap-ms = <120>;
-            require-prior-idle-ms = <50>;
             bindings = <&kp>, <&kp>;
         };
 
@@ -302,33 +301,33 @@
         // Symbol combos work on every layer and ignore held Shift.
         combo_left_paren {
             timeout-ms = <21>;
-            key-positions = <27 28>;  // C+V
+            key-positions = <3 4>;  // E+R
             bindings = <&lpar_fixed>;
         };
         combo_right_paren {
             timeout-ms = <21>;
-            key-positions = <31 32>;  // M+COMMA
+            key-positions = <7 8>;  // U+I
             bindings = <&rpar_fixed>;
         };
         combo_left_bracket {
             timeout-ms = <21>;
-            key-positions = <15 16>;  // D+F
+            key-positions = <27 28>;  // C+V
             bindings = <&lbkt_fixed>;
         };
         combo_right_bracket {
             timeout-ms = <21>;
-            key-positions = <19 20>;  // J+K
+            key-positions = <31 32>;  // M+COMMA
             bindings = <&rbkt_fixed>;
         };
         combo_left_brace {
             timeout-ms = <21>;
-            key-positions = <3 4>;  // E+R
-            bindings = <&lbrc_fixed>;
+            key-positions = <15 16>;  // D+F
+            bindings = <&brace_left_hrm LA(LGUI) 0>;
         };
         combo_right_brace {
             timeout-ms = <21>;
-            key-positions = <7 8>;  // U+I
-            bindings = <&rbrc_fixed>;
+            key-positions = <19 20>;  // J+K
+            bindings = <&brace_right_hrm RG(RALT) 0>;
         };
         combo_minus {
             timeout-ms = <21>;
@@ -342,28 +341,28 @@
         };
         combo_underscore {
             timeout-ms = <21>;
-            key-positions = <2 3>;  // W+E
-            bindings = <&under_fixed>;
+            key-positions = <14 15>;  // S+D
+            bindings = <&underscore_hrm LC(LALT) 0>;
         };
         combo_plus {
             timeout-ms = <21>;
-            key-positions = <8 9>;  // I+O
-            bindings = <&plus_fixed>;
+            key-positions = <20 21>;  // K+L
+            bindings = <&plus_hrm RA(RCTRL) 0>;
         };
         combo_grave {
             timeout-ms = <21>;
-            key-positions = <13 14>;  // A+S
+            key-positions = <25 26>;  // Z+X
             bindings = <&grave_fixed>;
         };
         combo_tilde {
             timeout-ms = <21>;
-            key-positions = <21 22>;  // L+backslash
-            bindings = <&tilde_fixed>;
+            key-positions = <13 14>;  // A+S
+            bindings = <&tilde_hrm LS(LCTRL) 0>;
         };
         combo_double_quote {
             timeout-ms = <21>;
-            key-positions = <25 26>;  // Z+X
-            bindings = <&dqt_fixed>;
+            key-positions = <21 22>;  // L+backslash
+            bindings = <&quote_hrm RS(RCTRL) 0>;
         };
         combo_single_quote {
             timeout-ms = <21>;
@@ -372,12 +371,12 @@
         };
         combo_colon {
             timeout-ms = <21>;
-            key-positions = <14 15>;  // S+D
+            key-positions = <2 3>;  // W+E
             bindings = <&colon_fixed>;
         };
         combo_semicolon {
             timeout-ms = <21>;
-            key-positions = <20 21>;  // K+L
+            key-positions = <8 9>;  // I+O
             bindings = <&semi_fixed>;
         };
         // Tap Enter/L1 and Backspace together once for Caps Word.
@@ -404,7 +403,7 @@
         //     ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮   ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮
                 &none       &kp Q       &kp W       &kp E       &kp R       &kp T           &kp Y       &kp U       &kp I       &kp O       &kp P       &none
         //     ├───────────├───────────├───────────├───────────├───────────├───────────┤   ├───────────├───────────├───────────├───────────├───────────├───────────┤
-                &none       &hml LSHFT A &hml LCTRL S &hmd LALT D &hml LGUI F &kp G     &kp H       &hmr RGUI J &hmr RALT K &hmr RCTRL L &hmr RSHFT BSLH &none
+                &none       &hml LSHFT A &hmd LCTRL S &hmd LALT D &hml LGUI F &kp G     &kp H       &hmr RGUI J &hmd RALT K &hmd RCTRL L &hmr RSHFT BSLH &none
         //     ├───────────├───────────├───────────├───────────├───────────├───────────┤   ├───────────├───────────├───────────├───────────├───────────├───────────┤
                 &none       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp N       &kp M       &kp COMMA   &hyper_guard DOT &kp FSLH    &none
         //     ╰───────────┴───────────┴───────────├───────────├───────────┼───────────┤   ├───────────├───────────┼───────────┴───────────┴───────────╯

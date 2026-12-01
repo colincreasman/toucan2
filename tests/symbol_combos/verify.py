@@ -44,22 +44,22 @@ behaviors = (
     "semi_fixed",
 )
 combos = {
-    "combo_left_paren": ("27 28", "lpar_fixed", None),
-    "combo_right_paren": ("31 32", "rpar_fixed", None),
-    "combo_left_bracket": ("15 16", "lbkt_fixed", None),
-    "combo_right_bracket": ("19 20", "rbkt_fixed", None),
-    "combo_left_brace": ("3 4", "lbrc_fixed", None),
-    "combo_right_brace": ("7 8", "rbrc_fixed", None),
+    "combo_left_paren": ("3 4", "lpar_fixed", None),
+    "combo_right_paren": ("7 8", "rpar_fixed", None),
+    "combo_left_bracket": ("27 28", "lbkt_fixed", None),
+    "combo_right_bracket": ("31 32", "rbkt_fixed", None),
+    "combo_left_brace": ("15 16", "brace_left_hrm", None),
+    "combo_right_brace": ("19 20", "brace_right_hrm", None),
     "combo_minus": ("26 27", "minus_fixed", None),
     "combo_equal": ("32 33", "equal_fixed", None),
-    "combo_underscore": ("2 3", "under_fixed", None),
-    "combo_plus": ("8 9", "plus_fixed", None),
-    "combo_grave": ("13 14", "grave_fixed", None),
-    "combo_tilde": ("21 22", "tilde_fixed", None),
-    "combo_double_quote": ("25 26", "dqt_fixed", None),
+    "combo_underscore": ("14 15", "underscore_hrm", None),
+    "combo_plus": ("20 21", "plus_hrm", None),
+    "combo_grave": ("25 26", "grave_fixed", None),
+    "combo_tilde": ("13 14", "tilde_hrm", None),
+    "combo_double_quote": ("21 22", "quote_hrm", None),
     "combo_single_quote": ("33 34", "sqt_fixed", None),
-    "combo_colon": ("14 15", "colon_fixed", None),
-    "combo_semicolon": ("20 21", "semi_fixed", None),
+    "combo_colon": ("2 3", "colon_fixed", None),
+    "combo_semicolon": ("8 9", "semi_fixed", None),
 }
 
 for keymap in (
@@ -94,4 +94,5 @@ for keymap in (
 zmk = os.environ.get("ZMK_SRC_DIR")
 if not zmk:
     sys.exit("Set ZMK_SRC_DIR to the ZMK app directory")
+os.environ.setdefault("ZMK_EXTRA_MODULES", str(repo))
 subprocess.run([str(Path(zmk) / "run-test.sh"), str(test_dir)], check=True)

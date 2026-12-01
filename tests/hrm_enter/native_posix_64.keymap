@@ -2,8 +2,27 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/kscan_mock.h>
 
+&lt {
+    flavor = "balanced";
+    tapping-term-ms = <175>;
+    quick-tap-ms = <125>;
+};
+
 / {
     behaviors {
+        underscore_hrm: underscore_hrm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <160>;
+            bindings = <&kp>, <&under_fixed>;
+        };
+        under_fixed: under_fixed {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp UNDER>, <&kp UNDER>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
         hml: home_row_mod_left {
             label = "hrm_left";
             compatible = "zmk,behavior-hold-tap";
@@ -20,9 +39,15 @@
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <160>;
-            quick-tap-ms = <120>;
-            require-prior-idle-ms = <50>;
             bindings = <&kp>, <&kp>;
+        };
+    };
+    combos {
+        compatible = "zmk,combos";
+        combo_underscore {
+            timeout-ms = <21>;
+            key-positions = <10 2>;
+            bindings = <&underscore_hrm LC(LALT) 0>;
         };
     };
     keymap {
@@ -30,8 +55,15 @@
         default_layer {
             bindings = <
                 &hml LGUI F &kp C &hmd LALT D &kp A &none &none &none &none &none &none
-                &none &none &none &none &none &none &none &none &none &none
+                &hmd LCTRL S &kp P &lt 1 RET &kp LEFT &kp RIGHT &kp UP &kp DOWN &none &none &none
                 &kp Z &kp X &none &none &none &none &none &kp COMMA &kp DOT &kp FSLH
+            >;
+        };
+        layer_one {
+            bindings = <
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                &trans &kp LEFT &trans &trans &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
             >;
         };
     };
@@ -52,7 +84,7 @@
         ZMK_MOCK_PRESS(0,2,30) ZMK_MOCK_PRESS(0,1,20)
         ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_RELEASE(0,2,300)
 
-        // A shorter standalone hold resolves as Option, but fast rolls still tap.
+        // A shorter standalone hold resolves as Option, even after typing.
         ZMK_MOCK_PRESS(0,2,170) ZMK_MOCK_RELEASE(0,2,300)
         ZMK_MOCK_PRESS(0,3,10) ZMK_MOCK_RELEASE(0,3,10)
         ZMK_MOCK_PRESS(0,2,220) ZMK_MOCK_RELEASE(0,2,100)
@@ -62,5 +94,48 @@
         ZMK_MOCK_PRESS(0,0,15) ZMK_MOCK_PRESS(0,1,20)
         ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_RELEASE(0,0,300)
 
+        // A quick symbol tap must remain underscore.
+        ZMK_MOCK_PRESS(1,0,5) ZMK_MOCK_PRESS(0,2,30)
+        ZMK_MOCK_RELEASE(1,0,5) ZMK_MOCK_RELEASE(0,2,300)
+
+        // Fast Ctrl+Alt+P, even immediately after typing.
+        ZMK_MOCK_PRESS(0,3,10) ZMK_MOCK_RELEASE(0,3,10)
+        ZMK_MOCK_PRESS(1,0,5) ZMK_MOCK_PRESS(0,2,5)
+        ZMK_MOCK_PRESS(1,1,20) ZMK_MOCK_RELEASE(1,1,5)
+        ZMK_MOCK_RELEASE(1,0,5) ZMK_MOCK_RELEASE(0,2,20)
+
+        // Repeating immediately must not quick-tap the symbol instead.
+        ZMK_MOCK_PRESS(0,2,5) ZMK_MOCK_PRESS(1,0,5)
+        ZMK_MOCK_PRESS(1,1,20) ZMK_MOCK_RELEASE(1,1,5)
+        ZMK_MOCK_RELEASE(0,2,5) ZMK_MOCK_RELEASE(1,0,300)
+
+        // Both modifiers must remain held for repeated shortcuts.
+        ZMK_MOCK_PRESS(1,0,5) ZMK_MOCK_PRESS(0,2,180)
+        ZMK_MOCK_PRESS(1,2,20) ZMK_MOCK_RELEASE(1,2,10)
+        ZMK_MOCK_PRESS(1,3,20) ZMK_MOCK_RELEASE(1,3,10)
+        ZMK_MOCK_PRESS(1,4,20) ZMK_MOCK_RELEASE(1,4,10)
+        ZMK_MOCK_PRESS(1,5,20) ZMK_MOCK_RELEASE(1,5,10)
+        ZMK_MOCK_PRESS(1,6,20) ZMK_MOCK_RELEASE(1,6,10)
+        ZMK_MOCK_RELEASE(1,0,5) ZMK_MOCK_RELEASE(0,2,300)
+
+        // No stuck modifiers after the chord.
+        ZMK_MOCK_PRESS(1,1,20) ZMK_MOCK_RELEASE(1,1,300)
+
+        // Separated Ctrl/Alt presses bypass the combo but still form a shortcut.
+        ZMK_MOCK_PRESS(0,3,10) ZMK_MOCK_RELEASE(0,3,10)
+        ZMK_MOCK_PRESS(1,0,35) ZMK_MOCK_PRESS(0,2,30)
+        ZMK_MOCK_PRESS(1,1,20) ZMK_MOCK_RELEASE(1,1,10)
+        ZMK_MOCK_RELEASE(0,2,10) ZMK_MOCK_RELEASE(1,0,300)
+
+        // Ordinary overlapping S-D-P typing still taps when released in order.
+        ZMK_MOCK_PRESS(1,0,35) ZMK_MOCK_PRESS(0,2,10)
+        ZMK_MOCK_RELEASE(1,0,30) ZMK_MOCK_PRESS(1,1,10)
+        ZMK_MOCK_RELEASE(0,2,20) ZMK_MOCK_RELEASE(1,1,300)
+
+        // The real Enter/L1 thumb can chord Ctrl+Alt+layer-arrow quickly.
+        ZMK_MOCK_PRESS(1,0,5) ZMK_MOCK_PRESS(0,2,5)
+        ZMK_MOCK_PRESS(1,2,30) ZMK_MOCK_PRESS(1,1,20)
+        ZMK_MOCK_RELEASE(1,1,10) ZMK_MOCK_RELEASE(1,2,10)
+        ZMK_MOCK_RELEASE(0,2,10) ZMK_MOCK_RELEASE(1,0,300)
     >;
 };

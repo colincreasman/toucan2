@@ -25,9 +25,14 @@ leaves the trackpad completely dead since the wrong driver is loaded).
   layer because `is_touching_processor` in `toucan.dtsi` hardcodes `&mo 4` while the trackpad is touched.
 - **Thumbs and symbol combos**: left thumbs are `'`/Cmd (`` ` ``/Cmd on L1), Enter/L1 and Tab/Shift;
   right thumbs are Space/L1, Backspace and `;`/Cmd. `L1`+`M` is `'`. Symbol combos (21ms) work on every layer
-  and ignore held Shift: `C`+`V` / `M`+`,` give `(`/`)`, `D`+`F` / `J`+`K` give `[`/`]`,
-  `E`+`R` / `U`+`I` give `{`/`}`, `Z`+`X` gives `-`, `.`+`/` gives `=`,
-  `A`+`S` gives `_`, and `L`+`\` gives `+`.
+  and ignore held Shift: `C`+`V` / `M`+`,` give `[`/`]`, `D`+`F` / `J`+`K` give `{`/`}`,
+  `E`+`R` / `U`+`I` give `(`/`)`, `Z`+`X` / `A`+`S` give `` ` ``/`~`,
+  `.`+`/` / `L`+`\` give `'`/`"`, `X`+`C` / `,`+`.` give `-`/`=`,
+  `S`+`D` / `K`+`L` give `_`/`+`, and `W`+`E` / `I`+`O` give `:`/`;`.
+  Home-row combos tap their symbol on release; hold for 160ms, or press another key while the pair
+  is down, for the pair's modifiers instead (for example `S`+`D` gives Ctrl+Alt). Ctrl/Alt home-row
+  keys have no prior-idle or quick-tap lockout, so shortcuts work immediately after typing or repeating.
+  Ordinary rolls still tap when the home-row key is released before the next key.
   Tap Enter/L1 and Backspace together once for Caps Word. Tab/Shift is hold-preferred, so Shift wins as
   soon as another key goes down.
 - **Sysdiagnose guard**: `.` on the base layer is `&hyper_guard DOT` instead of `&kp DOT`. It behaves exactly

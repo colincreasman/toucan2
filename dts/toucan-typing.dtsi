@@ -1,0 +1,48 @@
+/ {
+    behaviors {
+        // A third key resolves the modifier chord immediately; releasing first
+        // taps the symbol. No prior-idle/quick-tap gate suppresses shortcuts.
+        brace_left_hrm: brace_left_hrm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <160>;
+            bindings = <&kp>, <&lbrc_fixed>;
+        };
+        brace_right_hrm: brace_right_hrm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <160>;
+            bindings = <&kp>, <&rbrc_fixed>;
+        };
+        underscore_hrm: underscore_hrm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <160>;
+            bindings = <&kp>, <&under_fixed>;
+        };
+        plus_hrm: plus_hrm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <160>;
+            bindings = <&kp>, <&plus_fixed>;
+        };
+        tilde_hrm: tilde_hrm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <160>;
+            bindings = <&kp>, <&tilde_fixed>;
+        };
+        quote_hrm: quote_hrm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <160>;
+            bindings = <&kp>, <&dqt_fixed>;
+        };
+    };
+};
