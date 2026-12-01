@@ -29,9 +29,9 @@ leaves the trackpad completely dead since the wrong driver is loaded).
 - **Thumbs and symbol combos**: left thumbs are `'`/Cmd, Enter/L1 and Tab/Shift;
   right thumbs are Space/L1, Backspace and `;`/Cmd. Symbol combos (21ms) work on every layer
   and ignore held Shift: `V`+`B` / `N`+`M` give `[`/`]`, `F`+`G` / `H`+`J` give `{`/`}`,
-  `R`+`T` / `Y`+`U` give `(`/`)`, `Z`+`X` / `A`+`S` give `` ` ``/`~`,
-  `M`+`,` / `J`+`K` give `'`/`"`, `C`+`V` / `.`+`/` give `-`/`=`,
-  `D`+`F` / `L`+`\` give `_`/`+`, and `E`+`R` / `U`+`I` give `:`/`;`.
+  `R`+`T` / `Y`+`U` give `(`/`)`, `C`+`V` / `D`+`F` give `` ` ``/`~`,
+  `M`+`,` / `J`+`K` give `'`/`"`, `Z`+`X` / `.`+`/` give `-`/`=`,
+  `A`+`S` / `L`+`\` give `_`/`+`, and `E`+`R` / `U`+`I` give `:`/`;`.
   Home-row combos tap their symbol on release; hold for 160ms, or press another key while the pair
   is down, for the pair's modifiers instead (for example `D`+`F` gives Alt+GUI). Ctrl/Alt home-row
   keys have no prior-idle or quick-tap lockout, so shortcuts work immediately after typing or repeating.

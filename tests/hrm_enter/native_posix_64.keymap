@@ -57,15 +57,15 @@
     };
     combos {
         compatible = "zmk,combos";
-        combo_tilde {
-            timeout-ms = <21>;
-            key-positions = <3 10>;
-            bindings = <&tilde_hrm LS(LCTRL) 0>;
-        };
         combo_underscore {
             timeout-ms = <21>;
+            key-positions = <3 10>;
+            bindings = <&underscore_hrm LS(LCTRL) 0>;
+        };
+        combo_tilde {
+            timeout-ms = <21>;
             key-positions = <2 0>;
-            bindings = <&underscore_hrm LA(LGUI) 0>;
+            bindings = <&tilde_hrm LA(LGUI) 0>;
         };
     };
     keymap {
@@ -112,9 +112,17 @@
         ZMK_MOCK_PRESS(0,0,15) ZMK_MOCK_PRESS(0,1,20)
         ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_RELEASE(0,0,300)
 
-        // A quick symbol tap produces tilde.
+        // A+S taps underscore without changing its Shift+Ctrl hold.
         ZMK_MOCK_PRESS(0,3,5) ZMK_MOCK_PRESS(1,0,30)
         ZMK_MOCK_RELEASE(0,3,5) ZMK_MOCK_RELEASE(1,0,300)
+
+        // The moved symbols keep their original physical hold modifiers.
+        ZMK_MOCK_PRESS(0,3,5) ZMK_MOCK_PRESS(1,0,5)
+        ZMK_MOCK_PRESS(1,1,20) ZMK_MOCK_RELEASE(1,1,10)
+        ZMK_MOCK_RELEASE(0,3,5) ZMK_MOCK_RELEASE(1,0,300)
+        ZMK_MOCK_PRESS(0,2,5) ZMK_MOCK_PRESS(0,0,5)
+        ZMK_MOCK_PRESS(1,1,20) ZMK_MOCK_RELEASE(1,1,10)
+        ZMK_MOCK_RELEASE(0,2,5) ZMK_MOCK_RELEASE(0,0,300)
 
         // Fast Ctrl+Alt+P, even immediately after typing.
         ZMK_MOCK_PRESS(0,3,10) ZMK_MOCK_RELEASE(0,3,10)
