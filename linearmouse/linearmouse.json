@@ -2,6 +2,104 @@
   "$schema" : "https:\/\/schema.linearmouse.app\/0.13.0",
   "schemes" : [
     {
+      "if" : {
+        "device" : {
+          "vendorID" : "0x16c0",
+          "productID" : "0x27da",
+          "serialNumber" : "pqrs.org:Karabiner-DriverKit-VirtualHIDPointing",
+          "category" : "mouse"
+        }
+      },
+      "buttons" : {
+        "clickDebouncing" : {
+          "buttons" : [
+            0
+          ],
+          "mode" : "legacy",
+          "resetTimerOnMouseUp" : true,
+          "timeout" : 50
+        },
+        "mappings" : [
+
+        ],
+        "switchPrimaryButtonAndSecondaryButtons" : false,
+        "universalBackForward" : false
+      },
+      "pointer" : {
+        "acceleration" : 1.5543,
+        "disableAcceleration" : false,
+        "focusFollowsMouse" : false,
+        "redirectsToScroll" : false,
+        "speed" : 0.0095
+      },
+      "scrolling" : {
+        "acceleration" : 1,
+        "distance" : "auto",
+        "modifiers" : {
+          "vertical" : {
+            "command" : {
+              "type" : "auto"
+            },
+            "control" : {
+              "type" : "auto"
+            },
+            "option" : {
+              "type" : "auto"
+            }
+          }
+        },
+        "reverse" : false,
+        "smoothed" : {
+          "horizontal" : {
+            "acceleration" : 1,
+            "bouncing" : false,
+            "enabled" : true,
+            "inertia" : 0.2,
+            "preset" : "easeInOut",
+            "response" : 0.68,
+            "speed" : 1.02
+          },
+          "vertical" : {
+            "acceleration" : 0.36,
+            "bouncing" : true,
+            "enabled" : true,
+            "inertia" : 0.74,
+            "preset" : "easeInOut",
+            "response" : 0.68,
+            "speed" : 1.02
+          }
+        },
+        "speed" : 0
+      }
+    },
+    {
+      "if" : {
+        "app" : "com.apple.Terminal",
+        "device" : {
+          "vendorID" : "0x16c0",
+          "productID" : "0x27da",
+          "serialNumber" : "pqrs.org:Karabiner-DriverKit-VirtualHIDPointing",
+          "category" : "mouse"
+        }
+      },
+      "scrolling" : {
+        "acceleration" : {
+          "vertical" : 4.74
+        },
+        "distance" : {
+          "vertical" : "auto"
+        },
+        "smoothed" : {
+          "vertical" : {
+            "enabled" : false
+          }
+        },
+        "speed" : {
+          "vertical" : 0.05
+        }
+      }
+    },
+    {
       "buttons" : {
         "clickDebouncing" : {
           "buttons" : [
@@ -27,6 +125,7 @@
       "pointer" : {
         "acceleration" : 1.5543,
         "disableAcceleration" : false,
+        "focusFollowsMouse" : false,
         "redirectsToScroll" : false,
         "speed" : 0.0095
       },

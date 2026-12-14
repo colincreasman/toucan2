@@ -336,6 +336,40 @@ Scroll direction is left un-reversed there since the firmware's
 `invert-scroll-y` already produces natural-scrolling direction, so reversing it again in LinearMouse would cancel
 that out.
 
+## Confirmed macOS tuning and Karabiner routing
+
+Confirmed on hardware on December 14, 2026, with LinearMouse 0.13.0 and Toucan connected over Bluetooth.
+This is host-side tuning; no firmware rebuild or reflash is needed.
+
+- **Scrolling:** vertical smoothing uses Ease In Out, response `0.68`, speed `1.02`, acceleration `0.36`,
+  inertia `0.74`, and bouncing enabled. It is tuned for controlled two-finger scrolling with a smooth glide
+  after release, using the Mac's built-in trackpad as the feel reference, not an exact native multitouch emulation.
+  Horizontal smoothing retains acceleration `1`, inertia `0.2`, and bouncing disabled.
+- **Pointer:** speed `0.0095` and acceleration `1.5543` restore the confirmed tracking feel on top of the
+  firmware's existing rotation and acceleration. Focus-follows-mouse and pointer-to-scroll conversion are off.
+- **Terminal exception:** `com.apple.Terminal` intentionally disables vertical smoothing and uses vertical
+  acceleration `4.74` and speed `0.05`. Test the smoothed scrolling in Safari or another app, not Terminal.
+
+Karabiner-Elements captures Toucan's combined keyboard/pointing device to keep keyboard remaps working.
+Its pointer events then arrive as **Karabiner DriverKit VirtualHIDPointing**, not as Toucan. A correctly loaded
+Toucan-only LinearMouse profile therefore does not tune those events. The saved config includes matching
+general and Terminal profiles for the virtual device's VID `0x16c0`, PID `0x27da`, and stable serial
+`pqrs.org:Karabiner-DriverKit-VirtualHIDPointing`; it deliberately does not depend on the versioned product name.
+The virtual profiles mirror the standalone Toucan profiles, while retaining direct-device profiles for use
+without Karabiner.
+
+Only Toucan was opted into Karabiner's pointing-device capture when this was confirmed. The built-in trackpad
+and Logitech mouse remain outside that route. **If another pointing device is later captured by Karabiner,
+it will share this virtual-device tuning too**; LinearMouse cannot distinguish its physical source from these
+identifiers. Do not disable Toucan's Karabiner capture just to recover its name, since that also removes its
+keyboard remaps.
+
+To restore this snapshot, copy `linearmouse/linearmouse.json` to `~/.config/linearmouse/linearmouse.json`
+(replacing the whole live configuration), then use LinearMouse's **General > Reload Config** if needed.
+Verify the profile on the device that actually delivers events: during the fix, LinearMouse's
+`EventTransformerManager` log changed from an untuned virtual-device scheme to the expected smoothing and
+pointer settings in Safari. Merely seeing the values under the Toucan settings page is not enough.
+
 # License
 
 The code in this repo is available under the MIT license.
