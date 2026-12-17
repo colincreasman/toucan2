@@ -25,7 +25,7 @@ def node(text, name):
     return re.sub(r"\s+", "", re.sub(r"//.*", "", text[match.start() : end + 1]))
 
 
-for keymap in (repo / "config/toucan.keymap", repo / "boards/shields/toucan/toucan.keymap",):
+for keymap in (repo / "config/toucan.keymap", repo / "boards/shields/toucan/toucan.keymap"):
     source = keymap.read_text()
     left = node(source, "home_row_mod_left")
     if left != node(fixture, "home_row_mod_left"):
@@ -44,13 +44,13 @@ for keymap in (repo / "config/toucan.keymap", repo / "boards/shields/toucan/touc
             sys.exit(f"Shortcut home-row mod {binding} is missing from {keymap}")
     if "&lt L1 RET &shift_tab LSHFT TAB &lt L1 SPACE  &kp BSPC" not in source:
         sys.exit(f"Enter/L1 or Backspace thumb binding is missing from {keymap}")
-    expected = node(fixture, "combo_underscore").replace("<310>", "<1314>")
-    if node(source, "combo_underscore") != expected:
-        sys.exit(f"Underscore combo in {keymap} differs from the native test")
-    expected = node(fixture, "combo_tilde").replace("<20>", "<1516>")
-    if node(source, "combo_tilde") != expected:
+    expected = node(fixture, "combo_plus").replace("<102>", "<1415>")
+    if node(source, "combo_plus") != expected:
+        sys.exit(f"Ctrl+Alt combo in {keymap} differs from the native test")
+    expected = node(fixture, "combo_minus").replace("<20>", "<1516>")
+    if node(source, "combo_minus") != expected:
         sys.exit(f"Alt+GUI combo in {keymap} differs from the native test")
-if node(combo_template, "tilde_hrm") != node(fixture, "tilde_hrm"):
+if node(combo_template, "minus_hrm") != node(fixture, "minus_hrm"):
     sys.exit("Home-row combo timing differs from the native test")
 zmk = os.environ.get("ZMK_SRC_DIR")
 if not zmk:

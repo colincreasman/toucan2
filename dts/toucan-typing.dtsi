@@ -2,26 +2,26 @@
     behaviors {
         // A third key resolves the modifier chord immediately; releasing first
         // taps the symbol. No prior-idle/quick-tap gate suppresses shortcuts.
-        brace_left_hrm: brace_left_hrm {
+        paren_left_hrm: paren_left_hrm {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
             tapping-term-ms = <160>;
-            bindings = <&kp>, <&lbrc_fixed>;
+            bindings = <&kp>, <&lpar_fixed>;
         };
-        brace_right_hrm: brace_right_hrm {
+        paren_right_hrm: paren_right_hrm {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
             tapping-term-ms = <160>;
-            bindings = <&kp>, <&rbrc_fixed>;
+            bindings = <&kp>, <&rpar_fixed>;
         };
-        underscore_hrm: underscore_hrm {
+        minus_hrm: minus_hrm {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
             tapping-term-ms = <160>;
-            bindings = <&kp>, <&under_fixed>;
+            bindings = <&kp>, <&minus_fixed>;
         };
         plus_hrm: plus_hrm {
             compatible = "zmk,behavior-hold-tap";

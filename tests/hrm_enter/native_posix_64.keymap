@@ -10,30 +10,30 @@
 
 / {
     behaviors {
-        tilde_hrm: tilde_hrm {
+        minus_hrm: minus_hrm {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
             tapping-term-ms = <160>;
-            bindings = <&kp>, <&tilde_fixed>;
+            bindings = <&kp>, <&minus_fixed>;
         };
-        underscore_hrm: underscore_hrm {
+        plus_hrm: plus_hrm {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
             tapping-term-ms = <160>;
-            bindings = <&kp>, <&under_fixed>;
+            bindings = <&kp>, <&plus_fixed>;
         };
-        tilde_fixed: tilde_fixed {
+        minus_fixed: minus_fixed {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <&kp TILDE>, <&kp TILDE>;
+            bindings = <&kp MINUS>, <&kp MINUS>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
-        under_fixed: under_fixed {
+        plus_fixed: plus_fixed {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <&kp UNDER>, <&kp UNDER>;
+            bindings = <&kp PLUS>, <&kp PLUS>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
         hml: home_row_mod_left {
@@ -57,15 +57,15 @@
     };
     combos {
         compatible = "zmk,combos";
-        combo_underscore {
+        combo_plus {
             timeout-ms = <21>;
-            key-positions = <3 10>;
-            bindings = <&underscore_hrm LS(LCTRL) 0>;
+            key-positions = <10 2>;
+            bindings = <&plus_hrm LC(LALT) 0>;
         };
-        combo_tilde {
+        combo_minus {
             timeout-ms = <21>;
             key-positions = <2 0>;
-            bindings = <&tilde_hrm LA(LGUI) 0>;
+            bindings = <&minus_hrm LA(LGUI) 0>;
         };
     };
     keymap {
@@ -112,14 +112,14 @@
         ZMK_MOCK_PRESS(0,0,15) ZMK_MOCK_PRESS(0,1,20)
         ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_RELEASE(0,0,300)
 
-        // A+S taps underscore without changing its Shift+Ctrl hold.
-        ZMK_MOCK_PRESS(0,3,5) ZMK_MOCK_PRESS(1,0,30)
-        ZMK_MOCK_RELEASE(0,3,5) ZMK_MOCK_RELEASE(1,0,300)
+        // S+D taps plus without changing its Ctrl+Alt hold.
+        ZMK_MOCK_PRESS(1,0,5) ZMK_MOCK_PRESS(0,2,30)
+        ZMK_MOCK_RELEASE(1,0,5) ZMK_MOCK_RELEASE(0,2,300)
 
         // The moved symbols keep their original physical hold modifiers.
-        ZMK_MOCK_PRESS(0,3,5) ZMK_MOCK_PRESS(1,0,5)
+        ZMK_MOCK_PRESS(1,0,5) ZMK_MOCK_PRESS(0,2,5)
         ZMK_MOCK_PRESS(1,1,20) ZMK_MOCK_RELEASE(1,1,10)
-        ZMK_MOCK_RELEASE(0,3,5) ZMK_MOCK_RELEASE(1,0,300)
+        ZMK_MOCK_RELEASE(1,0,5) ZMK_MOCK_RELEASE(0,2,300)
         ZMK_MOCK_PRESS(0,2,5) ZMK_MOCK_PRESS(0,0,5)
         ZMK_MOCK_PRESS(1,1,20) ZMK_MOCK_RELEASE(1,1,10)
         ZMK_MOCK_RELEASE(0,2,5) ZMK_MOCK_RELEASE(0,0,300)
