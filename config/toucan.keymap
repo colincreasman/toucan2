@@ -242,6 +242,46 @@
             bindings = <&kp>, <&kp>;
         };
 
+        // SYS keeps the home-row-mod holds: tapping a profile key selects that
+        // Bluetooth profile, holding it gives the usual modifier.
+        bt_select: bt_select {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&macro_param_1to2>, <&bt BT_SEL MACRO_PLACEHOLDER>;
+        };
+        hml_bt: home_row_mod_left_bt_select {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <190>;
+            quick-tap-ms = <120>;
+            require-prior-idle-ms = <100>;
+            bindings = <&kp>, <&bt_select>;
+        };
+        hmd_bt: home_row_mod_d_bt_select {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <160>;
+            bindings = <&kp>, <&bt_select>;
+        };
+        hmr_os: home_row_mod_right_os_mode {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <190>;
+            quick-tap-ms = <120>;
+            require-prior-idle-ms = <100>;
+            bindings = <&kp>, <&os_mode>;
+        };
+        hmd_os: home_row_mod_d_os_mode {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <160>;
+            bindings = <&kp>, <&os_mode>;
+        };
+
         // Software bootloader entry for the maintenance layer. This uses a
         // dedicated long-press behavior instead of `zmk,behavior-hold-tap`.
         // Both inner thumbs are hold-tap keys, and ZMK v0.3 rejects a second
@@ -450,7 +490,7 @@
             LAYER_NAME("SYS")
             bindings = <
                 &none &bhold &kp C_BRI_UP &kp C_BRI_DN &none &bhold_dongle   &none &kp C_MUTE &kp C_VOL_UP &kp C_VOL_DN &bhold &none
-                &none &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_CLR   &none &os_mode 0 &os_mode 1 &none &none &none
+                &none &hml_bt LSHFT 0 &hmd_bt LCTRL 1 &hmd_bt LALT 2 &hml_bt LGUI 3 &bt BT_CLR   &none &hmr_os RGUI 0 &hmd_os RALT 1 &kp RCTRL &kp RSHFT &none
                 &none &kp N1 &kp N2 &kp N3 &kp N4 &kp N5   &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &none
                       &none &none &trans              &trans &none &none
             >;

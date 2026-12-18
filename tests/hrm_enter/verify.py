@@ -42,6 +42,10 @@ for keymap in (repo / "config/toucan.keymap", repo / "boards/shields/toucan/touc
     for binding in ("&hmd LCTRL S", "&hmd RALT K", "&hmd RCTRL L"):
         if binding not in source:
             sys.exit(f"Shortcut home-row mod {binding} is missing from {keymap}")
+    sys_layer = re.search(r'display-name = "SYS"|LAYER_NAME\("SYS"\)', source)
+    for binding in ("&hml_bt LSHFT 0", "&hmd_bt LCTRL 1", "&hmd_bt LALT 2", "&hml_bt LGUI 3"):
+        if not sys_layer or binding not in source[sys_layer.start():]:
+            sys.exit(f"SYS home-row hold {binding} is missing from {keymap}")
     if "&lt L1 RET &shift_tab LSHFT TAB &lt L1 SPACE  &kp BSPC" not in source:
         sys.exit(f"Enter/L1 or Backspace thumb binding is missing from {keymap}")
     expected = node(fixture, "combo_tilde").replace("<102>", "<1415>")
