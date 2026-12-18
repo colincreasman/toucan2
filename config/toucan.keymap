@@ -453,8 +453,11 @@
         // the real top pinky keys on the 36-key variant; hold the corresponding
         // side for two seconds to enter that half's UF2 bootloader.
         //
-        // `M` selects macOS and `W` selects Windows for the active host.
-        // Bluetooth clear moves from W to the now-free K key.
+        // Bluetooth clear is on G, next to the profile keys. W/E raise/lower
+        // brightness, U/I/O are mute, volume up and volume down, and the
+        // bottom row is a standard 1-9,0 number row from Z to /.
+        //
+        // `J` selects macOS and `K` selects Windows for the active host.
         // The choice is remembered per host (USB and each
         // BT profile) across reboots, so each machine only needs setting once.
         //
@@ -464,9 +467,9 @@
         layer_three {
             LAYER_NAME("SYS")
             bindings = <
-                &none &bhold &os_mode 1 &none &none &bhold_dongle   &none &none &none &none &bhold &none
-                &none &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &none   &none &none &bt BT_CLR &none &none &none
-                &none &none &none &none &none &none   &none &os_mode 0 &none &none &none &none
+                &none &bhold &kp C_BRI_UP &kp C_BRI_DN &none &bhold_dongle   &none &kp C_MUTE &kp C_VOL_UP &kp C_VOL_DN &bhold &none
+                &none &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_CLR   &none &os_mode 0 &os_mode 1 &none &none &none
+                &none &kp N1 &kp N2 &kp N3 &kp N4 &kp N5   &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &none
                       &none &none &trans              &trans &none &none
             >;
         };

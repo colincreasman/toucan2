@@ -20,9 +20,10 @@ leaves the trackpad completely dead since the wrong driver is loaded).
   remain inactive (`&none` on L0, transparent on L1). Holding both far outer thumbs activates
   dedicated maintenance layer 3 without conflicting with
   the center Shift + L1 thumb chord: Bluetooth profiles stay in
-  their previous left-hand positions, Bluetooth clear is on `K`, 2-second bootloader holds
+  their previous left-hand positions, Bluetooth clear is on `G`, 2-second bootloader holds
   live on the real top pinkies (`Q` for the left half and `P` for the right) with a third on `T` for the USB
-  dongle, and `M`/`W` select macOS/Windows. `layer_four` remains the mouse-click
+  dongle, and `J`/`K` select macOS/Windows. `W`/`E` raise/lower brightness, `U`/`I`/`O` are mute and
+  volume up/down, and the bottom row is a 1-9,0 number row. `layer_four` remains the mouse-click
   layer because `is_touching_processor` in `toucan.dtsi` hardcodes `&mo 4` while the trackpad is touched.
 ![Current keymap and combos](docs/keymap.png)
 
@@ -51,9 +52,9 @@ leaves the trackpad completely dead since the wrong driver is loaded).
 - **Host-OS mode**: the trackpad gestures send different shortcuts on macOS and Windows. Which set is used is a
   **runtime** setting, not a build option, because this keyboard moves between machines over its Bluetooth
   profiles and reflashing to switch host would be impractical. Hold both outer thumbs for layer 3:
-  **`M` selects macOS, `W` selects Windows**. The choice is remembered separately for USB and each Bluetooth
+  **`J` selects macOS, `K` selects Windows**. The choice is remembered separately for USB and each Bluetooth
   profile across reboots: set it once per host, and switching profiles switches gesture sets automatically.
-  Bluetooth clear has moved to `K`; profile-selection keys are unchanged.
+  Bluetooth clear is on `G`, next to the unchanged profile-selection keys.
   If Studio saved the complete old J/K maintenance layout, firmware migrates those four maintenance
   bindings to W/M/K after settings load. Other customized keys, pairing and per-host OS settings are kept.
   The left display shows the active host and OS, e.g. `BT0 MAC`, `BT1 WIN`, or `USB MAC`.
@@ -280,7 +281,7 @@ and newer Macs may ask to allow the new USB accessory.
 ## Day to day
 
 - **Everything lives on the dongle**: the keymap, combos, gesture processing and the macOS/Windows gesture mode
-  (layer 3 `M`/`W`), which is stored on the dongle and therefore travels with it between computers. The one
+  (layer 3 `J`/`K`), which is stored on the dongle and therefore travels with it between computers. The one
   exception is double-tap-and-hold drag, which runs on the right half.
 - **Updating firmware**: to update the dongle later without opening it, hold both far outer thumbs and hold `T`
   for 2 seconds. That is a third bootloader hold, retargeted at the central via the long-press behavior's

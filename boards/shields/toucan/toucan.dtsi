@@ -9,7 +9,7 @@
 // Host-OS selection is now a runtime setting rather than a build-time define,
 // since this keyboard moves between a Mac and a Windows machine over its
 // Bluetooth profiles. Hold both far outer thumbs for layer 3:
-// `M` selects macOS, `W` selects Windows. The choice is
+// `J` selects macOS, `K` selects Windows. The choice is
 // remembered separately for USB and each Bluetooth profile, and persisted
 // across reboots, so each host only needs setting once.
 //
