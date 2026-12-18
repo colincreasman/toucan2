@@ -44,8 +44,8 @@ for keymap in (repo / "config/toucan.keymap", repo / "boards/shields/toucan/touc
             sys.exit(f"Shortcut home-row mod {binding} is missing from {keymap}")
     if "&lt L1 RET &shift_tab LSHFT TAB &lt L1 SPACE  &kp BSPC" not in source:
         sys.exit(f"Enter/L1 or Backspace thumb binding is missing from {keymap}")
-    expected = node(fixture, "combo_plus").replace("<102>", "<1415>")
-    if node(source, "combo_plus") != expected:
+    expected = node(fixture, "combo_tilde").replace("<102>", "<1415>")
+    if node(source, "combo_tilde") != expected:
         sys.exit(f"Ctrl+Alt combo in {keymap} differs from the native test")
     expected = node(fixture, "combo_minus").replace("<20>", "<1516>")
     if node(source, "combo_minus") != expected:

@@ -151,8 +151,8 @@
         };
         combo_plus {
             timeout-ms = <21>;
-            key-positions = <14 15>;
-            bindings = <&plus_hrm LC(LALT) 0>;
+            key-positions = <16 17>;
+            bindings = <&plus_hrm LGUI 0>;
         };
         combo_semicolon {
             timeout-ms = <21>;
@@ -166,18 +166,18 @@
         };
         combo_equal {
             timeout-ms = <21>;
-            key-positions = <26 27>;
+            key-positions = <28 29>;
             bindings = <&equal_fixed>;
         };
         combo_grave {
             timeout-ms = <21>;
-            key-positions = <28 29>;
+            key-positions = <26 27>;
             bindings = <&grave_fixed>;
         };
         combo_tilde {
             timeout-ms = <21>;
-            key-positions = <16 17>;
-            bindings = <&tilde_hrm LGUI 0>;
+            key-positions = <14 15>;
+            bindings = <&tilde_hrm LC(LALT) 0>;
         };
         combo_double_quote {
             timeout-ms = <21>;
@@ -296,11 +296,11 @@
         ZMK_MOCK_RELEASE(1,1,10) ZMK_MOCK_RELEASE(1,2,300)
 
         // With Cmd, Alt or Ctrl held, the plus combo sends unshifted `=`.
-        ZMK_MOCK_PRESS(5,0,40) ZMK_MOCK_PRESS(2,0,10) ZMK_MOCK_PRESS(2,1,10)
-        ZMK_MOCK_RELEASE(2,1,10) ZMK_MOCK_RELEASE(2,0,40) ZMK_MOCK_RELEASE(5,0,300)
-        ZMK_MOCK_PRESS(5,1,40) ZMK_MOCK_PRESS(2,0,10) ZMK_MOCK_PRESS(2,1,10)
-        ZMK_MOCK_RELEASE(2,1,10) ZMK_MOCK_RELEASE(2,0,40) ZMK_MOCK_RELEASE(5,1,300)
-        ZMK_MOCK_PRESS(5,2,40) ZMK_MOCK_PRESS(2,0,10) ZMK_MOCK_PRESS(2,1,10)
-        ZMK_MOCK_RELEASE(2,1,10) ZMK_MOCK_RELEASE(2,0,40) ZMK_MOCK_RELEASE(5,2,300)
+        ZMK_MOCK_PRESS(5,0,40) ZMK_MOCK_PRESS(2,2,10) ZMK_MOCK_PRESS(2,3,10)
+        ZMK_MOCK_RELEASE(2,3,10) ZMK_MOCK_RELEASE(2,2,40) ZMK_MOCK_RELEASE(5,0,300)
+        ZMK_MOCK_PRESS(5,1,40) ZMK_MOCK_PRESS(2,2,10) ZMK_MOCK_PRESS(2,3,10)
+        ZMK_MOCK_RELEASE(2,3,10) ZMK_MOCK_RELEASE(2,2,40) ZMK_MOCK_RELEASE(5,1,300)
+        ZMK_MOCK_PRESS(5,2,40) ZMK_MOCK_PRESS(2,2,10) ZMK_MOCK_PRESS(2,3,10)
+        ZMK_MOCK_RELEASE(2,3,10) ZMK_MOCK_RELEASE(2,2,40) ZMK_MOCK_RELEASE(5,2,300)
     >;
 };

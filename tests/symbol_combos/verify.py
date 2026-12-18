@@ -57,12 +57,12 @@ combos = {
     "combo_minus": ("15 16", "minus_hrm", None),
     "combo_single_quote": ("32 33", "sqt_fixed", None),
     "combo_underscore": ("27 28", "under_fixed", None),
-    "combo_plus": ("14 15", "plus_hrm", None),
+    "combo_plus": ("16 17", "plus_hrm", None),
     "combo_semicolon": ("4 5", "semi_fixed", None),
     "combo_colon": ("3 4", "colon_fixed", None),
-    "combo_equal": ("26 27", "equal_fixed", None),
-    "combo_grave": ("28 29", "grave_fixed", None),
-    "combo_tilde": ("16 17", "tilde_hrm", None),
+    "combo_equal": ("28 29", "equal_fixed", None),
+    "combo_grave": ("26 27", "grave_fixed", None),
+    "combo_tilde": ("14 15", "tilde_hrm", None),
     "combo_double_quote": ("20 21", "quote_hrm", None),
 }
 

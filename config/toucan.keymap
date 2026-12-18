@@ -346,8 +346,8 @@
         };
         combo_plus {
             timeout-ms = <21>;
-            key-positions = <14 15>;  // S+D
-            bindings = <&plus_hrm LC(LALT) 0>;
+            key-positions = <16 17>;  // F+G
+            bindings = <&plus_hrm LGUI 0>;
         };
         combo_semicolon {
             timeout-ms = <21>;
@@ -361,18 +361,18 @@
         };
         combo_equal {
             timeout-ms = <21>;
-            key-positions = <26 27>;  // X+C
+            key-positions = <28 29>;  // V+B
             bindings = <&equal_fixed>;
         };
         combo_grave {
             timeout-ms = <21>;
-            key-positions = <28 29>;  // V+B
+            key-positions = <26 27>;  // X+C
             bindings = <&grave_fixed>;
         };
         combo_tilde {
             timeout-ms = <21>;
-            key-positions = <16 17>;  // F+G
-            bindings = <&tilde_hrm LGUI 0>;
+            key-positions = <14 15>;  // S+D
+            bindings = <&tilde_hrm LC(LALT) 0>;
         };
         combo_double_quote {
             timeout-ms = <21>;

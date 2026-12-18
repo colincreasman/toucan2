@@ -17,20 +17,12 @@
             tapping-term-ms = <160>;
             bindings = <&kp>, <&minus_fixed>;
         };
-        plus_hrm: plus_hrm {
+        tilde_hrm: tilde_hrm {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
             tapping-term-ms = <160>;
-            bindings = <&kp>, <&plus_shortcut>;
-        };
-        // Cmd/Alt/Ctrl shortcuts use the unshifted `=` key (for example, Cmd+= zooms in).
-        plus_shortcut: plus_shortcut {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&plus_fixed>, <&kp EQUAL>;
-            mods = <(MOD_LGUI|MOD_RGUI|MOD_LALT|MOD_RALT|MOD_LCTL|MOD_RCTL)>;
-            keep-mods = <(MOD_LGUI|MOD_RGUI|MOD_LALT|MOD_RALT|MOD_LCTL|MOD_RCTL)>;
+            bindings = <&kp>, <&tilde_fixed>;
         };
         minus_fixed: minus_fixed {
             compatible = "zmk,behavior-mod-morph";
@@ -38,10 +30,10 @@
             bindings = <&kp MINUS>, <&kp MINUS>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
-        plus_fixed: plus_fixed {
+        tilde_fixed: tilde_fixed {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <&kp PLUS>, <&kp PLUS>;
+            bindings = <&kp TILDE>, <&kp TILDE>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
         hml: home_row_mod_left {
@@ -65,10 +57,10 @@
     };
     combos {
         compatible = "zmk,combos";
-        combo_plus {
+        combo_tilde {
             timeout-ms = <21>;
             key-positions = <10 2>;
-            bindings = <&plus_hrm LC(LALT) 0>;
+            bindings = <&tilde_hrm LC(LALT) 0>;
         };
         combo_minus {
             timeout-ms = <21>;
@@ -120,7 +112,7 @@
         ZMK_MOCK_PRESS(0,0,15) ZMK_MOCK_PRESS(0,1,20)
         ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_RELEASE(0,0,300)
 
-        // S+D taps plus without changing its Ctrl+Alt hold.
+        // S+D taps tilde without changing its Ctrl+Alt hold.
         ZMK_MOCK_PRESS(1,0,5) ZMK_MOCK_PRESS(0,2,30)
         ZMK_MOCK_RELEASE(1,0,5) ZMK_MOCK_RELEASE(0,2,300)
 
