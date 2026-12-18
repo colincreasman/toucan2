@@ -39,7 +39,6 @@
 #define L1 1
 #define L2 2
 #define L3 3
-#define L4 4
 
 // Layer-tap, used by the left Enter/L1 and right Space/L1 thumbs.
 //
@@ -389,8 +388,8 @@
         combo_maintenance_layer {
             timeout-ms = <100>;
             key-positions = <36 41>;  // Hold both far outer thumbs.
-            bindings = <&mo L3>;
-            layers = <L0 L1 L2>;
+            bindings = <&mo L2>;
+            layers = <L0 L1>;
         };
     };
 
@@ -429,23 +428,6 @@
             >;
         };
 
-
-
-        layer_two {
-            LAYER_NAME("MED")
-            bindings = <
-        //     ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮   ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮
-                &none       &trans      &trans      &trans      &trans      &trans          &kp C_PREV  &kp C_PP    &kp C_NEXT  &kp C_VOL_DN   &kp C_VOL_UP   &none
-        //     ├───────────├───────────├───────────├───────────├───────────├───────────┤   ├───────────├───────────├───────────├───────────├───────────├───────────┤
-                &none       &trans      &trans      &trans      &trans      &trans          &trans      &trans      &trans      &kp C_BRI_DN   &kp C_BRI_UP   &none
-        //     ├───────────├───────────├───────────├───────────├───────────├───────────┤   ├───────────├───────────├───────────├───────────├───────────├───────────┤
-                &none       &trans      &trans      &trans      &trans      &trans          &trans      &trans      &trans      &trans      &trans      &none
-        //     ╰───────────┴───────────┴───────────├───────────├───────────┼───────────┤   ├───────────├───────────┼───────────┴───────────┴───────────╯
-                                                   &trans      &trans      &trans          &trans      &trans      &trans
-        //                                         ╰───────────┴───────────┴───────────╯   ╰───────────┴───────────┴───────────╯
-            >;
-        };
-
         // Dedicated maintenance layer. Hold both far outer thumbs (positions
         // 36 and 41) to activate it. This leaves the center Shift + L1 thumb
         // chord completely untouched. Bluetooth controls retain their previous
@@ -464,7 +446,7 @@
         // `T` is a third 2s bootloader hold, for the USB dongle in dongle mode
         // (the left half when standalone). It sits on the inner column, between
         // the two halves' pinky holds, like the dongle sits between the halves.
-        layer_three {
+        layer_two {
             LAYER_NAME("SYS")
             bindings = <
                 &none &bhold &kp C_BRI_UP &kp C_BRI_DN &none &bhold_dongle   &none &kp C_MUTE &kp C_VOL_UP &kp C_VOL_DN &bhold &none
@@ -478,7 +460,7 @@
         // (see toucan.dtsi) whenever a finger is touching the trackpad, so the
         // thumb cluster can left/middle/right-click without needing a
         // dedicated held key. Mirrors the stock Toucan2 keymap's mouse layer.
-        layer_four {
+        layer_three {
             LAYER_NAME("PTR")
             bindings = <
                 &trans &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans &trans

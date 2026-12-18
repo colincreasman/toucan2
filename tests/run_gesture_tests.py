@@ -13,6 +13,7 @@ headers = [
     "zephyr/init.h",
     "zephyr/settings/settings.h",
     "zephyr/logging/log.h",
+    "zephyr/sys/util.h",
     "zephyr/dt-bindings/input/input-event-codes.h",
     "zephyr/input/input.h",
     "drivers/behavior.h",

@@ -73,7 +73,7 @@ keyboard's brain, so the halves have nobody to talk to without it. ZMK's own doc
 list this as the main downside of a dongle.
 
 But you don't have to **plug it in**. The dongle has its own battery, so you can
-leave it in your bag or pocket, charged and switched on, and use the layer 3
+leave it in your bag or pocket, charged and switched on, and use the layer 2
 Bluetooth keys to pair with any computer wirelessly, the same way as before. The
 pairings are stored on the dongle.
 
@@ -90,7 +90,7 @@ files instead.
 | Upgrading ZMK itself | all three | both halves |
 
 Flashing a half still means plugging that half into USB, but you don't need its
-reset button: the layer 3 `Q`/`P` holds work in dongle mode too.
+reset button: the layer 2 `Q`/`P` holds work in dongle mode too.
 
 ## If something's weird
 

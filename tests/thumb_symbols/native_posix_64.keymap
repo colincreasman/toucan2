@@ -25,8 +25,8 @@
         maintenance {
             timeout-ms = <100>;
             key-positions = <0 3>;
-            bindings = <&mo 3>;
-            layers = <0 1 2>;
+            bindings = <&mo 2>;
+            layers = <0 1>;
         };
     };
     keymap {
@@ -44,12 +44,6 @@
             >;
         };
         layer_two {
-            bindings = <
-                &trans &trans &trans
-                &trans &trans &none
-            >;
-        };
-        layer_three {
             bindings = <
                 &none &none &none
                 &none &none &kp F1

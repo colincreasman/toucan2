@@ -18,13 +18,13 @@ leaves the trackpad completely dead since the wrong driver is loaded).
   [ZMK-TOTEMIST](https://github.com/colincreasman/ZMK-TOTEMIST) config (homerow mods, thumb hold-taps, layer-tap,
   ESC combos). This 36-key Toucan2 omits the shield matrix's six outer-column switch positions, so those positions
   remain inactive (`&none` on L0, transparent on L1). Holding both far outer thumbs activates
-  dedicated maintenance layer 3 without conflicting with
+  dedicated maintenance layer 2 without conflicting with
   the center Shift + L1 thumb chord: Bluetooth profiles stay in
   their previous left-hand positions, Bluetooth clear is on `G`, 2-second bootloader holds
   live on the real top pinkies (`Q` for the left half and `P` for the right) with a third on `T` for the USB
   dongle, and `J`/`K` select macOS/Windows. `W`/`E` raise/lower brightness, `U`/`I`/`O` are mute and
-  volume up/down, and the bottom row is a 1-9,0 number row. `layer_four` remains the mouse-click
-  layer because `is_touching_processor` in `toucan.dtsi` hardcodes `&mo 4` while the trackpad is touched.
+  volume up/down, and the bottom row is a 1-9,0 number row. `layer_three` remains the mouse-click
+  layer because `is_touching_processor` in `toucan.dtsi` hardcodes `&mo 3` while the trackpad is touched.
 ![Current keymap and combos](docs/keymap.png)
 
 - **Thumbs and symbol combos**: left thumbs are `'`/Cmd, Enter/L1 and Tab/Shift;
@@ -51,12 +51,13 @@ leaves the trackpad completely dead since the wrong driver is loaded).
 - **General configs**: [boards/shields/toucan/toucan_left.conf](boards/shields/toucan/toucan_left.conf) and [boards/shields/toucan/toucan_right.conf](boards/shields/toucan/toucan_right.conf)
 - **Host-OS mode**: the trackpad gestures send different shortcuts on macOS and Windows. Which set is used is a
   **runtime** setting, not a build option, because this keyboard moves between machines over its Bluetooth
-  profiles and reflashing to switch host would be impractical. Hold both outer thumbs for layer 3:
+  profiles and reflashing to switch host would be impractical. Hold both outer thumbs for layer 2:
   **`J` selects macOS, `K` selects Windows**. The choice is remembered separately for USB and each Bluetooth
   profile across reboots: set it once per host, and switching profiles switches gesture sets automatically.
   Bluetooth clear is on `G`, next to the unchanged profile-selection keys.
-  If Studio saved the complete old J/K maintenance layout, firmware migrates those four maintenance
-  bindings to W/M/K after settings load. Other customized keys, pairing and per-host OS settings are kept.
+  Saved Studio bindings are keyed by layer number, and removing the unused MED layer made layer 3 the
+  trackpad click layer. If an older layer-3 W/J/K/M maintenance binding was saved there, firmware resets just
+  those keys to transparent after settings load. Other customized keys, pairing and per-host OS settings are kept.
   The left display shows the active host and OS, e.g. `BT0 MAC`, `BT1 WIN`, or `USB MAC`.
   In dongle mode the central mirrors this status to the left half over the existing split-behavior transport;
   mode/profile changes and peripheral battery discovery/notifications refresh it after reconnect.
@@ -265,7 +266,7 @@ right half is still bonded to the left half as its old central.
 
 1. Turn **off** any other ZMK keyboards nearby. A central claims the first unpaired peripherals it finds.
 2. Put each device into its UF2 bootloader and flash its settings reset:
-   - Halves: double-tap the reset button, or hold both far outer thumbs (layer 3) and hold `Q` (left) / `P`
+   - Halves: double-tap the reset button, or hold both far outer thumbs (layer 2) and hold `Q` (left) / `P`
      (right) for 2 seconds. Flash `settings_reset-seeeduino_xiao_ble-zmk.uf2`.
    - Dongle: pop off the magnetic enclosure (its buttons are cosmetic) and double-tap the board's reset
      button. Flash `settings_reset_dongle`.
@@ -281,16 +282,16 @@ and newer Macs may ask to allow the new USB accessory.
 ## Day to day
 
 - **Everything lives on the dongle**: the keymap, combos, gesture processing and the macOS/Windows gesture mode
-  (layer 3 `J`/`K`), which is stored on the dongle and therefore travels with it between computers. The one
+  (layer 2 `J`/`K`), which is stored on the dongle and therefore travels with it between computers. The one
   exception is double-tap-and-hold drag, which runs on the right half.
 - **Updating firmware**: to update the dongle later without opening it, hold both far outer thumbs and hold `T`
   for 2 seconds. That is a third bootloader hold, retargeted at the central via the long-press behavior's
   `central` option. In standalone mode the central is the left half, so the same hold just duplicates `Q`.
-- **The dongle has a small battery** and can also connect to hosts over Bluetooth itself, using the layer 3
+- **The dongle has a small battery** and can also connect to hosts over Bluetooth itself, using the layer 2
   Bluetooth profile keys. Over USB, none of that is needed.
 - **Screens**: the dongle's OLED shows the active layer, modifiers, output and battery levels
   ([englmaxi/zmk-dongle-display](https://github.com/englmaxi/zmk-dongle-display)). Layers are named `ABC`, `NUM`,
-  `MED`, `SYS` and `PTR` so it has something to show. The names are compiled into the dongle build only
+  `SYS` and `PTR` so it has something to show. The names are compiled into the dongle build only
   (`TOUCAN_LAYER_NAMES` in `toucan_dongle.overlay`), so the left half's standalone screen keeps beekeeb's stock
   `L#n` layer labels. In dongle mode the left half's screen shows its own
   battery and whether its link to the dongle is up.

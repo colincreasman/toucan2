@@ -13,6 +13,7 @@
 #define DT_NODELABEL(name) #name
 #define DEVICE_DT_NAME(name) (name)
 #define BT_CLR_CMD 0
+#define ARRAY_SIZE(array) (sizeof(array) / sizeof((array)[0]))
 struct zmk_behavior_binding {
     const char *behavior_dev;
     uint32_t param1, param2, local_id;
@@ -48,45 +49,66 @@ static int settings_load_subtree(const char *name) {
 }
 #include "../src/toucan_maintenance_migration.c"
 
-static void old_layout(void) {
+static void migrated_layout(void) {
     writes = saves = errors = 0;
     for (int i = 0; i < 42; i++) {
         map[i] = i;
-        bindings[i] = (struct zmk_behavior_binding){"custom", (uint32_t)i, 0, 5};
+        bindings[i] = (struct zmk_behavior_binding){"trans", 0, 0, 4};
     }
-    bindings[2] = (struct zmk_behavior_binding){"bt", BT_CLR_CMD, 0, 1};
-    bindings[19] = (struct zmk_behavior_binding){"os_mode", 0, 0, 2};
-    bindings[20] = (struct zmk_behavior_binding){"os_mode", 1, 0, 2};
-    bindings[31] = (struct zmk_behavior_binding){"none", 0, 0, 3};
+    // What the old SYS migration saved on layer 3 before MED was removed.
+    bindings[2] = (struct zmk_behavior_binding){"os_mode", 1, 0, 2};
+    bindings[19] = (struct zmk_behavior_binding){"none", 0, 0, 3};
+    bindings[20] = (struct zmk_behavior_binding){"bt", BT_CLR_CMD, 0, 1};
+    bindings[31] = (struct zmk_behavior_binding){"os_mode", 0, 0, 2};
+}
+
+static void assert_transparent(int index) {
+    assert(strcmp(bindings[index].behavior_dev, "trans") == 0 && bindings[index].local_id == 4);
 }
 
 int main(void) {
-    old_layout();
+    migrated_layout();
     assert(toucan_maintenance_migrate() == 0);
     assert(writes == 4 && saves == 1);
-    assert(strcmp(bindings[2].behavior_dev, "os_mode") == 0 && bindings[2].param1 == 1);
-    assert(strcmp(bindings[19].behavior_dev, "none") == 0);
-    assert(strcmp(bindings[20].behavior_dev, "bt") == 0);
-    assert(strcmp(bindings[31].behavior_dev, "os_mode") == 0 && bindings[31].param1 == 0);
-    assert(bindings[16].param1 == 16 && strcmp(bindings[16].behavior_dev, "custom") == 0);
+    assert_transparent(2);
+    assert_transparent(19);
+    assert_transparent(20);
+    assert_transparent(31);
     assert(toucan_maintenance_migrate() == 0 && writes == 4 && saves == 1);
-    old_layout();
-    bindings[2].behavior_dev = "user_macro";
+
+    // Default trackpad layer: nothing to clean up.
+    migrated_layout();
+    bindings[2] = bindings[19] = bindings[20] = bindings[31] = bindings[13];
     assert(toucan_maintenance_migrate() == 0 && writes == 0 && saves == 0);
-    old_layout();
+
+    // A user's own trackpad customization is kept.
+    migrated_layout();
+    bindings[2] = (struct zmk_behavior_binding){"user_macro", 7, 0, 9};
+    assert(toucan_maintenance_migrate() == 0 && writes == 3 && saves == 1);
+    assert(strcmp(bindings[2].behavior_dev, "user_macro") == 0);
+    assert_transparent(20);
+
+    // A customized reference key means the layer is not the default; leave it.
+    migrated_layout();
+    bindings[13] = (struct zmk_behavior_binding){"custom", 13, 0, 5};
+    assert(toucan_maintenance_migrate() == 0 && writes == 0 && saves == 0);
+
+    // A failed write rolls back what was already reset.
+    migrated_layout();
     fail_at = 20;
     assert(toucan_maintenance_migrate() == -EIO);
     assert(saves == 0 && errors == 1);
-    assert(strcmp(bindings[2].behavior_dev, "bt") == 0);
-    assert(strcmp(bindings[19].behavior_dev, "os_mode") == 0);
-    old_layout();
-    // An alternate visual key order must still migrate physical W/J/K/M.
+    assert(strcmp(bindings[2].behavior_dev, "os_mode") == 0);
+    assert(strcmp(bindings[19].behavior_dev, "none") == 0);
+
+    // An alternate visual key order must still clean physical W.
+    migrated_layout();
     struct zmk_behavior_binding temporary = bindings[2];
     bindings[2] = bindings[10]; bindings[10] = temporary;
     map[2] = 10; map[10] = 2;
     assert(toucan_maintenance_migrate() == 0);
-    assert(strcmp(bindings[10].behavior_dev, "os_mode") == 0 && bindings[10].param1 == 1);
-    assert(strcmp(bindings[2].behavior_dev, "custom") == 0);
-    puts("PASS: saved maintenance migration, idempotence, custom keys preserved, rollback, layout map");
+    assert_transparent(10);
+    assert(strcmp(bindings[2].behavior_dev, "trans") == 0);
+    puts("PASS: stale maintenance keys reset on the trackpad layer, custom keys kept, rollback, layout map");
     return 0;
 }

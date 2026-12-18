@@ -3,18 +3,37 @@
  * SPDX-License-Identifier: MIT
  */
 
+#include <stdbool.h>
 #include <string.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/sys/util.h>
 #include <zephyr/settings/settings.h>
-#include <dt-bindings/zmk/bt.h>
 #include <zmk/behavior.h>
 #include <zmk/keymap.h>
 #include <zmk/physical_layouts.h>
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
-// Studio bindings survive flashing. Migrate only the complete old maintenance
-// layout, leaving unrelated saved bindings, Bluetooth bonds and OS slots alone.
+// Studio bindings survive flashing and are keyed by layer index. The old
+// maintenance migration saved W/J/K/M on layer 3, which became the trackpad
+// click layer when the unused MED layer was removed. Reset those stale
+// Bluetooth/OS bindings to the trackpad layer's transparent default so a
+// trackpad touch cannot clear Bluetooth or switch OS mode. Any other saved
+// bindings, pairing and per-host OS settings are left alone.
+#define TOUCAN_PTR_LAYER 3
+
+static bool stale_maintenance_binding(const struct zmk_behavior_binding *binding) {
+    const char *stale[] = {DEVICE_DT_NAME(DT_NODELABEL(bt)),
+                           DEVICE_DT_NAME(DT_NODELABEL(os_mode)),
+                           DEVICE_DT_NAME(DT_NODELABEL(none))};
+    for (size_t i = 0; i < ARRAY_SIZE(stale); i++) {
+        if (binding->behavior_dev != NULL && strcmp(binding->behavior_dev, stale[i]) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
 int toucan_maintenance_migrate(void) {
     // This work runs after the Toucan settings commit. Taking the settings
     // lock waits out the full boot load, including keymap local-ID resolution
@@ -30,57 +49,64 @@ int toucan_maintenance_migrate(void) {
         LOG_ERR("Cannot read maintenance key position map: %d", len);
         return len;
     }
-    static const uint8_t positions[] = {2, 19, 20, 31}; // W, J, K, M.
-    uint8_t indices[4];
-    struct zmk_behavior_binding current[4];
-    for (size_t p = 0; p < 4; p++) {
+    // W, J, K, M, then A, whose trackpad-layer binding is the transparent default.
+    static const uint8_t positions[] = {2, 19, 20, 31, 13};
+    uint8_t indices[ARRAY_SIZE(positions)];
+    struct zmk_behavior_binding current[ARRAY_SIZE(positions)];
+    for (size_t p = 0; p < ARRAY_SIZE(positions); p++) {
         int idx;
         for (idx = 0; idx < len && map[idx] != positions[p]; idx++) {}
         if (idx == len) {
-            LOG_WRN("Maintenance migration skipped: position %u is not in the selected layout",
+            LOG_WRN("Maintenance cleanup skipped: position %u is not in the selected layout",
                     positions[p]);
             return 0;
         }
         indices[p] = idx;
         const struct zmk_behavior_binding *binding =
-            zmk_keymap_get_layer_binding_at_idx(3, indices[p]);
+            zmk_keymap_get_layer_binding_at_idx(TOUCAN_PTR_LAYER, indices[p]);
         if (binding == NULL) {
-            LOG_ERR("Cannot read maintenance binding at position %u", positions[p]);
+            LOG_ERR("Cannot read trackpad binding at position %u", positions[p]);
             return -EINVAL;
         }
         current[p] = *binding;
     }
-    const char *expected[] = {
-        DEVICE_DT_NAME(DT_NODELABEL(bt)), DEVICE_DT_NAME(DT_NODELABEL(os_mode)),
-        DEVICE_DT_NAME(DT_NODELABEL(os_mode)), DEVICE_DT_NAME(DT_NODELABEL(none))};
-    const uint32_t params[] = {BT_CLR_CMD, 0, 1, 0};
-    for (size_t p = 0; p < 4; p++) {
-        if (current[p].behavior_dev == NULL || strcmp(current[p].behavior_dev, expected[p]) != 0 ||
-            current[p].param1 != params[p] || current[p].param2 != 0) {
-            return 0; // Already current, or a different user customization.
-        }
+    const struct zmk_behavior_binding transparent = current[4];
+    if (transparent.behavior_dev == NULL ||
+        strcmp(transparent.behavior_dev, DEVICE_DT_NAME(DT_NODELABEL(trans))) != 0) {
+        return 0; // The trackpad layer was customized; leave it alone.
     }
-    // Reuse the loaded binding structs so behavior/local-ID fields stay valid.
-    struct zmk_behavior_binding updated[] = {current[2], current[3], current[0], current[1]};
+    size_t written = 0;
     for (size_t p = 0; p < 4; p++) {
-        int err = zmk_keymap_set_layer_binding_at_idx(3, indices[p], updated[p]);
+        if (!stale_maintenance_binding(&current[p])) {
+            continue;
+        }
+        // Reuse the loaded binding struct so behavior/local-ID fields stay valid.
+        int err = zmk_keymap_set_layer_binding_at_idx(TOUCAN_PTR_LAYER, indices[p], transparent);
         if (err < 0) {
-            LOG_ERR("Cannot migrate maintenance binding at position %u: %d", positions[p], err);
-            // Restore in-memory bindings rather than leave a partial remap.
+            LOG_ERR("Cannot reset trackpad binding at position %u: %d", positions[p], err);
+            // Restore in-memory bindings rather than leave a partial cleanup.
             for (size_t i = 0; i < p; i++) {
-                int restore = zmk_keymap_set_layer_binding_at_idx(3, indices[i], current[i]);
+                if (!stale_maintenance_binding(&current[i])) {
+                    continue;
+                }
+                int restore =
+                    zmk_keymap_set_layer_binding_at_idx(TOUCAN_PTR_LAYER, indices[i], current[i]);
                 if (restore < 0) {
-                    LOG_ERR("Cannot restore maintenance position %u: %d", positions[i], restore);
+                    LOG_ERR("Cannot restore trackpad position %u: %d", positions[i], restore);
                 }
             }
             return err;
         }
+        written++;
+    }
+    if (written == 0) {
+        return 0;
     }
     int err = zmk_keymap_save_changes();
     if (err < 0) {
-        LOG_ERR("Maintenance remap applied but not saved: %d", err);
+        LOG_ERR("Trackpad cleanup applied but not saved: %d", err);
         return err;
     }
-    LOG_INF("Migrated saved maintenance keys: W=Windows, M=Mac, K=Bluetooth clear");
+    LOG_INF("Reset %u stale maintenance keys on the trackpad layer", (unsigned)written);
     return 0;
 }

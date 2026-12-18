@@ -8,7 +8,7 @@
 
 // Host-OS selection is now a runtime setting rather than a build-time define,
 // since this keyboard moves between a Mac and a Windows machine over its
-// Bluetooth profiles. Hold both far outer thumbs for layer 3:
+// Bluetooth profiles. Hold both far outer thumbs for layer 2:
 // `J` selects macOS, `K` selects Windows. The choice is
 // remembered separately for USB and each Bluetooth profile, and persisted
 // across reboots, so each host only needs setting once.
@@ -117,7 +117,7 @@
     // seeds the default for hosts never set (see CONFIG_TOUCAN_OS_MODE_DEFAULT_WIN).
     behaviors {
         // Selects the host OS used by the trackpad gesture shortcuts.
-        // Parameter: 0 = macOS, 1 = Windows, 2 = toggle. Bound on layer 3.
+        // Parameter: 0 = macOS, 1 = Windows, 2 = toggle. Bound on layer 2.
         os_mode: os_mode {
             compatible = "zmk,behavior-os-mode";
             #binding-cells = <1>;
@@ -352,7 +352,7 @@
             #input-processor-cells = <0>;
 
             codes = <INPUT_BTN_TOUCH>;      // watch for the 'touch' pseudo button
-            bindings  = <&mo 4>;            // Activate Layer 4 while held &mo 4
+            bindings  = <&mo 3>;            // Activate Layer 3 while held &mo 3
         };
 
         three_finger_contact: three_finger_contact {
@@ -428,7 +428,7 @@
         // case zoom is ever re-enabled.
         input-processors = <&pointer_rotate>, <&pointer_accel>, <&swipe_arbiter>, <&three_finger_contact>, <&hscroll_shortcut>, <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 100>, <&is_touching_processor>, <&swipe_button_mapper>;
         scroller {
-            layers = <1 2>;
+            layers = <1>;
             input-processors = <
                 &three_finger_contact
                 &zip_xy_to_scroll_mapper
