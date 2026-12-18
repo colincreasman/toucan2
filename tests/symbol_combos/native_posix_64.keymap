@@ -194,7 +194,7 @@
                 &kp S &kp D &kp F &kp G &kp H &kp J &kp K
                 &kp L &kp BSLH &none &none &kp Z &kp X &kp C
                 &kp V &kp B &kp N &kp M &kp COMMA &kp DOT &kp FSLH
-                &none &none &none &none &kp SPACE &mo 1 &kp LSHFT
+                &kp LGUI &kp LALT &kp LCTRL &none &kp SPACE &mo 1 &kp LSHFT
             >;
         };
         layer_one {
@@ -294,5 +294,13 @@
         ZMK_MOCK_RELEASE(0,2,10) ZMK_MOCK_RELEASE(0,3,300)
         ZMK_MOCK_PRESS(1,1,22) ZMK_MOCK_PRESS(1,2,10)
         ZMK_MOCK_RELEASE(1,1,10) ZMK_MOCK_RELEASE(1,2,300)
+
+        // With Cmd, Alt or Ctrl held, the plus combo sends unshifted `=`.
+        ZMK_MOCK_PRESS(5,0,40) ZMK_MOCK_PRESS(2,0,10) ZMK_MOCK_PRESS(2,1,10)
+        ZMK_MOCK_RELEASE(2,1,10) ZMK_MOCK_RELEASE(2,0,40) ZMK_MOCK_RELEASE(5,0,300)
+        ZMK_MOCK_PRESS(5,1,40) ZMK_MOCK_PRESS(2,0,10) ZMK_MOCK_PRESS(2,1,10)
+        ZMK_MOCK_RELEASE(2,1,10) ZMK_MOCK_RELEASE(2,0,40) ZMK_MOCK_RELEASE(5,1,300)
+        ZMK_MOCK_PRESS(5,2,40) ZMK_MOCK_PRESS(2,0,10) ZMK_MOCK_PRESS(2,1,10)
+        ZMK_MOCK_RELEASE(2,1,10) ZMK_MOCK_RELEASE(2,0,40) ZMK_MOCK_RELEASE(5,2,300)
     >;
 };
