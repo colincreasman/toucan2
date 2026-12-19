@@ -40,8 +40,9 @@ leaves the trackpad completely dead since the wrong driver is loaded).
   Tap Enter/L1 and Backspace together once for Caps Word; it capitalizes letters through punctuation,
   navigation and editing, ending only on Space, Enter (including keypad Enter), Tab, or an explicit
   toggle off. Tab/Shift is hold-preferred, so Shift wins as soon as another key goes down.
-  L1 changes only the left numpad and right arrow T; all other keys, including thumbs,
-  pass through to L0 while either Enter/L1 or Space/L1 is held.
+  L1 has a number row (`1`–`0`) on Q–P, vim arrows on H/J/K/L and the shifted
+  symbols `!@#$%^&*()` on Z–/. Every other L1 key, including the home-row
+  modifiers on A/S/D/F, falls through to L0.
 - **Sysdiagnose guard**: `.` on the base layer is `&hyper_guard DOT` instead of `&kp DOT`. It behaves exactly
   like `&kp`, except the key is dropped while Ctrl, Shift, Alt and GUI are all held. Resting four fingers on the
   left homerow mods resolves them all as holds, and with `.` that is macOS's sysdiagnose chord

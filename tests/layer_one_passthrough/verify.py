@@ -16,15 +16,16 @@ if not layer:
 bindings = re.findall(r"&\w+(?:\s+[\w()|]+)*", re.sub(r"//.*", "", layer[1]))
 bindings = [" ".join(binding.split()) for binding in bindings]
 expected = {
-    2: "&kp N1", 3: "&kp N2", 4: "&kp N3",
-    14: "&hmd LCTRL N4", 15: "&hmd LALT N5", 16: "&hml LGUI N6",
-    26: "&kp N7", 27: "&kp N8", 28: "&kp N9", 29: "&kp N0",
-    8: "&kp UP", 19: "&kp LEFT", 20: "&kp DOWN", 21: "&kp RIGHT",
+    1: "&kp N1", 2: "&kp N2", 3: "&kp N3", 4: "&kp N4", 5: "&kp N5",
+    6: "&kp N6", 7: "&kp N7", 8: "&kp N8", 9: "&kp N9", 10: "&kp N0",
+    18: "&kp LEFT", 19: "&kp DOWN", 20: "&kp UP", 21: "&kp RIGHT",
+    25: "&kp EXCL", 26: "&kp AT", 27: "&kp HASH", 28: "&kp DLLR", 29: "&kp PRCNT",
+    30: "&kp CARET", 31: "&kp AMPS", 32: "&kp ASTRK", 33: "&kp LPAR", 34: "&kp RPAR",
 }
 if len(bindings) != 42 or any(
     binding != expected.get(position, "&trans") for position, binding in enumerate(bindings)
 ):
-    sys.exit("L1 must change only the numpad and arrow T")
+    sys.exit("L1 must be the number row, vim arrows and shifted-symbol row")
 
 zmk = os.environ.get("ZMK_SRC_DIR")
 if not zmk:
