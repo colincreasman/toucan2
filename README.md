@@ -40,7 +40,7 @@ leaves the trackpad completely dead since the wrong driver is loaded).
   Tap Enter/L1 and Backspace together once for Caps Word; it capitalizes letters through punctuation,
   navigation and editing, ending only on Space, Enter (including keypad Enter), Tab, or an explicit
   toggle off. Tab/Shift is hold-preferred, so Shift wins as soon as another key goes down.
-  L1 has a number row (`1`–`0`) on Q–P, vim arrows on H/J/K/L and the shifted
+  L1 has a number row (`1`–`0`) on Q–P, arrows on J/K/L/`\` and the shifted
   symbols `!@#$%^&*()` on Z–/. Every other L1 key, including the home-row
   modifiers on A/S/D/F, falls through to L0.
 - **Sysdiagnose guard**: `.` on the base layer is `&hyper_guard DOT` instead of `&kp DOT`. It behaves exactly
